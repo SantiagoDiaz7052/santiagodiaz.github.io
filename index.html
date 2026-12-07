@@ -2,414 +2,1352 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Santiago Díaz - Portafolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Santiago Díaz — Desarrollador de software</title>
+  <meta name="description" content="Portafolio de Santiago Díaz, desarrollador de software en Girardot, Colombia. Productos con inteligencia artificial, automatización y web: Zelic, BOY y Cronodeportivo." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    try { if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  </script>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --subtext: #475569;
-      --tag-bg: #f1f5f9;
-      --tag-text: #334155;
-      --shadow: 0 4px 24px rgba(0,0,0,0.08);
-      --shadow-hover: 0 12px 40px rgba(0,0,0,0.15);
+      color-scheme: light;
+      --bg: #f3f2ef;
+      --ink: #0b0b0c;
+      --muted: rgba(11, 11, 12, 0.55);
+      --body: rgba(11, 11, 12, 0.84);
+      --ornament: rgba(11, 11, 12, 0.3);
+      --line: rgba(11, 11, 12, 0.14);
+      --surface: #fbfbfa;
+      --glow: rgba(255, 255, 255, 0.9);
+      --dock: rgba(255, 255, 255, 0.72);
+      --dock-border: rgba(11, 11, 12, 0.12);
+      --dock-shadow: 0 10px 30px rgba(11, 11, 12, 0.08);
+      --seal-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.06),
+        0 0 0 1px rgba(11, 11, 12, 0.05),
+        0 20px 26px rgba(11, 11, 12, 0.22),
+        0 48px 80px rgba(11, 11, 12, 0.14);
+      --seal-edge: rgba(255, 255, 255, 0.9);
+      --seal-inner: rgba(0, 0, 0, 0.10);
+      --seal-inset: inset 0 -8px 18px rgba(0, 0, 0, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+      --seal-sheen: rgba(255, 255, 255, 0.9);
+      --seal-fg: #1b1b1c;
+      --seal-fg-shadow: 0 1px 0 rgba(255, 255, 255, 0.75), 0 -1px 0 rgba(0, 0, 0, 0.18);
+      --seal-face:
+        linear-gradient(152deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.55) 49%, rgba(255, 255, 255, 0) 58%),
+        radial-gradient(84% 84% at 28% 8%, #ffffff 0%, #f1f1f1 16%, #d8d8d8 38%, #b2b2b2 60%, #8c8c8c 80%, #6d6d6d 100%);
+      --fs-name: min(12.9vw, 26svh);
+      --pad: clamp(20px, 3vw, 44px);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     }
 
-    body.dark {
-      --bg: #030712;
-      --surface: #111827;
-      --text: #f9fafb;
-      --subtext: #9ca3af;
-      --tag-bg: #1f2937;
-      --tag-text: #d1d5db;
-      --shadow: 0 4px 24px rgba(0,0,0,0.4);
-      --shadow-hover: 0 12px 40px rgba(0,0,0,0.6);
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #08080a;
+      --ink: #edeae4;
+      --muted: rgba(237, 234, 228, 0.62);
+      --body: rgba(237, 234, 228, 0.82);
+      --ornament: rgba(237, 234, 228, 0.26);
+      --line: rgba(237, 234, 228, 0.12);
+      --surface: #101012;
+      --glow: rgba(255, 255, 255, 0.06);
+      --dock: rgba(237, 234, 228, 0.055);
+      --dock-border: rgba(237, 234, 228, 0.12);
+      --dock-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --seal-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.08),
+        0 26px 40px rgba(0, 0, 0, 0.75),
+        0 60px 110px rgba(0, 0, 0, 0.55);
+      --seal-edge: rgba(255, 255, 255, 0.16);
+      --seal-inner: rgba(255, 255, 255, 0.08);
+      --seal-inset: inset 0 -3px 12px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      --seal-sheen: rgba(255, 255, 255, 0.5);
+      --seal-fg: rgba(255, 255, 255, 0.92);
+      --seal-fg-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
+      --seal-face:
+        radial-gradient(72% 58% at 26% 4%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 52%),
+        radial-gradient(120% 120% at 24% 8%, #3a3a41 0%, #1c1c20 38%, #101013 68%, #07070a 100%);
     }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', sans-serif;
+      margin: 0;
       background: var(--bg);
-      color: var(--text);
-      transition: background 0.4s, color 0.4s;
-      min-height: 100vh;
+      color: var(--ink);
+      font-family: 'Archivo', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+      transition: background-color 300ms ease, color 300ms ease;
     }
 
-    /* Toggle */
-    #toggle {
+    body.is-intro { overflow: hidden; }
+
+    /* Grano de papel: textura de fondo, no un patrón de puntitos. */
+    body::after {
+      content: "";
       position: fixed;
-      top: 1.5rem;
-      right: 1.5rem;
-      z-index: 100;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: none;
+      inset: 0;
+      z-index: 55;
+      pointer-events: none;
+      opacity: 0.55;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.16'/%3E%3C/svg%3E");
+    }
+
+    :root[data-theme="dark"] body::after { filter: invert(1); opacity: 0.42; }
+
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    /* ---------- Intro ---------- */
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      animation: intro-hide 1ms 3400ms both;
+    }
+
+    .intro__panel {
+      position: relative;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      padding: clamp(20px, 4.4vw, 72px);
+      will-change: transform;
+    }
+
+    .intro__panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      opacity: 0;
+      pointer-events: none;
+      animation: intro-cover 200ms 2550ms both;
+    }
+
+    .intro__panel--a {
+      background: var(--ink);
+      color: var(--bg);
+      animation: intro-left 760ms 2550ms cubic-bezier(0.76, 0, 0.24, 1) both;
+    }
+
+    .intro__panel--b {
+      background: var(--bg);
+      color: var(--ink);
+      animation: intro-right 760ms 2550ms cubic-bezier(0.76, 0, 0.24, 1) both;
+    }
+
+    .intro.is-done .intro__panel--a { animation: intro-left 620ms cubic-bezier(0.76, 0, 0.24, 1) both; }
+    .intro.is-done .intro__panel--b { animation: intro-right 620ms cubic-bezier(0.76, 0, 0.24, 1) both; }
+    .intro.is-done .intro__panel::after { animation: intro-cover 140ms both; }
+    .intro.is-done .intro__skip { opacity: 0; transition: opacity 180ms ease; }
+
+    .intro strong {
+      display: block;
+      font-size: clamp(24px, 5vw, 110px);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      animation: intro-slide 650ms 200ms var(--ease-out) both;
+    }
+
+    .intro p {
+      margin: 0;
+      max-width: 17ch;
+      font-size: clamp(17px, 2.5vw, 38px);
+      font-weight: 500;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      animation: intro-rise 550ms 850ms var(--ease-out) both;
+    }
+
+    .intro__skip {
+      position: absolute;
+      right: clamp(14px, 2vw, 28px);
+      bottom: clamp(14px, 2vw, 28px);
+      z-index: 2;
+      padding: 9px 16px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--ink);
+      font: 500 11px/1 'Archivo', system-ui, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
-      font-size: 1.3rem;
-      background: #1e293b;
-      color: #facc15;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-      transition: background 0.3s, transform 0.2s;
-      display: flex; align-items: center; justify-content: center;
-    }
-    body.dark #toggle { background: #facc15; color: #1e293b; }
-    #toggle:hover { transform: scale(1.1); }
-
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 6rem 1rem 4rem;
-      max-width: 700px;
-      margin: 0 auto;
+      opacity: 0;
+      animation: intro-fade 400ms 700ms ease both;
+      transition: background 180ms ease, color 180ms ease;
     }
 
-    .avatar {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #7c3aed, #2563eb);
-      color: white;
-      font-size: 2.5rem;
+    @media (hover: hover) and (pointer: fine) {
+      .intro__skip:hover { background: var(--ink); color: var(--bg); }
+    }
+
+    @keyframes intro-slide { from { transform: translateX(-115%); } }
+    @keyframes intro-rise { from { opacity: 0; transform: translateY(14px); } }
+    @keyframes intro-fade { from { opacity: 0; } }
+    @keyframes intro-left { to { transform: translateX(-102%); } }
+    @keyframes intro-right { to { transform: translateX(102%); } }
+    @keyframes intro-hide { to { visibility: hidden; } }
+    @keyframes intro-cover { to { opacity: 1; } }
+    @keyframes intro-up { to { transform: translateY(-102%); } }
+    @keyframes intro-down { to { transform: translateY(102%); } }
+
+    /* ---------- Stage ---------- */
+
+    .stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: var(--pad);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(58% 44% at 16% -10%, var(--glow), rgba(255, 255, 255, 0) 72%);
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 11px;
+      line-height: 1.55;
+      letter-spacing: 0.075em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .meta__block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta__block--right { text-align: right; }
+    .meta b { color: var(--ink); font-weight: 500; }
+
+    .meta a {
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .meta a:hover { border-bottom-color: currentColor; }
+    }
+
+    .core {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 0;
+      margin-inline: calc(var(--pad) * -1);
+    }
+
+    .name {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: var(--fs-name);
       font-weight: 800;
+      line-height: 0.82;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    /* ---------- Seal ---------- */
+
+    .seal {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--fs-name) * 0.58);
+      z-index: 2;
+      width: min(clamp(128px, 16vw, 260px), 34svh);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--seal-edge);
+      background: var(--seal-face);
+      box-shadow: var(--seal-shadow), var(--seal-inset);
+      transform: translate(-50%, 0);
+      animation: float 8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      will-change: transform;
+    }
+
+    .seal::before {
+      content: "";
+      position: absolute;
+      inset: 9%;
+      border-radius: 50%;
+      border: 1px solid var(--seal-inner);
+      pointer-events: none;
+    }
+
+    .seal::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: linear-gradient(105deg, transparent 40%, var(--seal-sheen) 50%, transparent 60%);
+      transform: translateX(-70%);
+      animation: sweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .seal span {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(28px, 4vw, 66px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--seal-fg);
+      text-shadow: var(--seal-fg-shadow);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(-50%, 0); }
+      50%      { transform: translate(-50%, -12px); }
+    }
+
+    @keyframes sweep {
+      0%, 52%   { transform: translateX(-70%); }
+      84%, 100% { transform: translateX(70%); }
+    }
+
+    /* ---------- Slogan ---------- */
+
+    .slogan {
+      margin: clamp(18px, 2.4vw, 30px) auto 0;
+      max-width: 44ch;
+      text-align: center;
+      font-size: clamp(14px, 1.35vw, 18px);
+      line-height: 1.5;
+      letter-spacing: -0.005em;
+      color: var(--muted);
+      text-wrap: balance;
+    }
+
+    .slogan b { color: var(--ink); font-weight: 500; }
+
+    /* ---------- Bottom ---------- */
+
+    .foot {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: end;
+      gap: 24px;
+      padding-top: clamp(16px, 2.6vh, 28px);
+    }
+
+    .foot .meta { display: block; }
+
+    .dock {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--dock-border);
+      background: var(--dock);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: var(--dock-shadow);
+      white-space: nowrap;
+    }
+
+    .dock a,
+    .dock button {
+      padding: 11px 19px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font: 500 12.5px/1 'Archivo', system-ui, sans-serif;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease, transform 140ms var(--ease-out);
+    }
+
+    .dock a:first-child {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .dock a:active,
+    .dock button:active { transform: scale(0.97); }
+
+    .dock button.dock__theme {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 1.5rem;
-      box-shadow: 0 8px 32px rgba(124, 58, 237, 0.4);
-      animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      width: 42px;
+      height: 40px;
+      padding: 0;
+      margin-left: 2px;
+      border-radius: 0 999px 999px 0;
     }
 
-    @keyframes popIn {
-      from { transform: scale(0); opacity: 0; }
-      to   { transform: scale(1); opacity: 1; }
+    .dock button.dock__theme::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 1px;
+      height: 16px;
+      margin-top: -8px;
+      background: var(--line);
+      pointer-events: none;
     }
 
-    .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 800;
-      background: linear-gradient(135deg, #7c3aed, #2563eb);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1rem;
-      animation: fadeUp 0.7s 0.15s ease both;
+    .dock button.dock__theme svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
     }
 
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--subtext);
-      line-height: 1.7;
-      margin-bottom: 2rem;
-      animation: fadeUp 0.7s 0.25s ease both;
+    .dock button.dock__theme .moon { display: none; }
+    :root[data-theme="dark"] .dock button.dock__theme .sun { display: none; }
+    :root[data-theme="dark"] .dock button.dock__theme .moon { display: block; }
+    @media (hover: hover) and (pointer: fine) {
+      .dock a:hover, .dock button:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+      .dock a:first-child:hover { background: var(--ink); }
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
+    /* ---------- Work ---------- */
+
+    .work {
+      padding: clamp(44px, 5vw, 76px) var(--pad) clamp(32px, 4vw, 56px);
+      border-top: 1px solid var(--line);
     }
 
-    .socials {
+    .work__inner {
+      width: min(1560px, 100%);
+      margin-inline: auto;
+    }
+
+    .work__head {
       display: flex;
-      gap: 1rem;
-      justify-content: center;
-      animation: fadeUp 0.7s 0.35s ease both;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: clamp(18px, 2.2vw, 26px);
     }
 
-    .social-link {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--surface);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow);
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .social-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
-    .social-link svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-    /* Section title */
-    .section-title {
-      text-align: center;
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 3rem;
-      animation: fadeUp 0.7s 0.4s ease both;
+    .work h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 2.6vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
     }
 
-    /* Grid */
+    .work__note {
+      margin: 0;
+      font-size: 10.5px;
+      letter-spacing: 0.075em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 2rem;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 1.5rem 5rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(10px, 1.1vw, 15px);
     }
 
-    /* Card */
     .card {
-      background: var(--surface);
-      border-radius: 20px;
-      padding: 1.75rem;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      animation: fadeUp 0.6s ease both;
-    }
-    .card:hover {
-      transform: translateY(-10px);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .card-glow {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.3s;
-      pointer-events: none;
-    }
-    .card:hover .card-glow { opacity: 0.08; }
-
-    .card-border {
-      position: absolute;
-      inset: 0;
-      border-radius: 20px;
-      padding: 2px;
-      opacity: 0;
-      transition: opacity 0.3s;
-      pointer-events: none;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-    }
-    .card:hover .card-border { opacity: 1; }
-
-    .icon-box {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
+      --accent: #3f5bd9;
       display: flex;
+      flex-direction: column;
+      padding: clamp(18px, 1.5vw, 23px);
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+      border-radius: 13px;
+      background: var(--surface);
+      transition: border-color 220ms ease, transform 260ms var(--ease-out), box-shadow 260ms ease;
+    }
+
+    a.card { cursor: pointer; }
+
+    @media (hover: hover) and (pointer: fine) {
+      a.card:hover {
+        border-color: color-mix(in srgb, var(--accent) 62%, var(--line));
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px color-mix(in srgb, var(--accent) 14%, transparent);
+      }
+      a.card:hover .card__title { color: color-mix(in srgb, var(--accent) 78%, var(--ink)); }
+      a.card:hover .card__icon { transform: translate(1.5px, -1.5px); }
+    }
+
+    .card__label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.085em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--accent) 72%, var(--ink));
+    }
+
+    .card__title {
+      margin: 0;
+      font-size: clamp(1.0625rem, 1.15vw, 1.2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      transition: color 200ms ease;
+    }
+
+    .card__desc {
+      margin: 6px 0 0;
+      flex: 1;
+      max-width: 46ch;
+      font-size: 0.9375rem;
+      line-height: 1.52;
+      color: var(--muted);
+    }
+
+    .card__impact {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: color-mix(in srgb, var(--accent) 80%, var(--ink));
+    }
+
+    .card__badge {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .work__section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin: clamp(28px, 3.2vw, 42px) 0 clamp(14px, 1.6vw, 20px);
+      padding-top: clamp(20px, 2.4vw, 32px);
+      border-top: 1px dashed var(--line);
+    }
+
+    .work__section-title:first-of-type {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .work__section-title h3 {
+      margin: 0;
+      font-size: clamp(1.15rem, 1.4vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .work__section-title span {
+      font-size: 10.5px;
+      letter-spacing: 0.075em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card__cta {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding: 10px 0 4px;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--accent) 68%, var(--ink));
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .card__icon {
+      width: 13px;
+      height: 13px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .card__icon--fill {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    a.card:hover .card__cta {
+      color: color-mix(in srgb, var(--accent) 82%, var(--ink));
+      border-bottom-color: currentColor;
+    }
+
+    .card__cta--muted {
+      color: var(--muted);
+      border-bottom-color: transparent;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+    }
+
+    /* ---------- About ---------- */
+
+    .about {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(48px, 5vw, 76px) var(--pad) clamp(30px, 3.2vw, 46px);
+      border-top: 1px solid var(--line);
+    }
+
+    /* Ramas sueltas en el margen: el detalle que rompe el vacío. */
+    .sprig {
+      position: absolute;
+      display: none;
+      color: var(--ornament);
+      pointer-events: none;
+      z-index: -1;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .about__inner {
+      width: min(1240px, 100%);
+      margin-inline: auto;
+    }
+
+    .about__row {
+      display: grid;
+      grid-template-columns: minmax(0, 620px) clamp(180px, 19vw, 250px);
+      column-gap: clamp(44px, 6vw, 96px);
+      justify-content: center;
+      align-items: start;
+    }
+
+    .about__row + .about__row { margin-top: clamp(38px, 4vw, 56px); }
+
+    .about__row > .about__text { grid-column: 1; grid-row: 1; }
+    .about__row > .about__art { grid-column: 2; grid-row: 1; }
+
+    .about__text { min-width: 0; }
+
+    .about__heading {
+      margin: 0 0 clamp(16px, 1.6vw, 22px);
+      font-size: clamp(1.95rem, 3.3vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .about__sub {
+      margin: 0 0 clamp(12px, 1.2vw, 18px);
+      font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .about__text p {
+      margin: 0;
+      font-size: clamp(1rem, 1.05vw, 1.0625rem);
+      line-height: 1.62;
+      color: var(--body);
+    }
+
+    .about__text p + p { margin-top: 13px; }
+
+    .about__text p.is-lead {
+      color: var(--ink);
+      font-size: clamp(1.0625rem, 1.2vw, 1.15rem);
+      line-height: 1.55;
+    }
+
+    .about__areas {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .about__areas li {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(0.9375rem, 1vw, 1rem);
+      line-height: 1.4;
+      color: var(--body);
+    }
+
+    .about__art {
+      color: var(--ink);
+    }
+
+    .about__art svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* La ilustración ocupa su propia columna, a la derecha del texto. */
+    @media (max-width: 1024px) {
+      .about__row {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 18px;
+      }
+      .about__row > .about__text { grid-column: 1; grid-row: 2; }
+      .about__row > .about__art { grid-column: 1; grid-row: 1; }
+      .about__row > .about__art {
+        width: 132px;
+      }
+    }
+
+    .about__art--small {
+      width: 104px;
+      margin: 0 auto 6px;
+    }
+
+    /* Ramas sueltas en el margen: solo donde hay espacio. */
+    @media (min-width: 1280px) {
+      .sprig { display: block; }
+      .sprig--a {
+        top: clamp(30px, 3.4vw, 52px);
+        left: clamp(6px, calc(50% - 664px), 400px);
+        width: 66px;
+      }
+      .sprig--b {
+        top: 42%;
+        left: clamp(6px, calc(50% - 650px), 400px);
+        width: 52px;
+        transform: rotate(4deg);
+      }
+      .sprig--c {
+        top: 72%;
+        left: clamp(6px, calc(50% - 656px), 400px);
+        width: 58px;
+        transform: rotate(-5deg);
+      }
+    }
+
+    .about__divider {
+      width: 64px;
+      height: 1px;
+      margin: clamp(46px, 4.4vw, 66px) auto clamp(26px, 2.8vw, 38px);
+      background: var(--line);
+    }
+
+    .connect {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 620px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .connect h3 {
+      margin: 2px 0 clamp(14px, 1.6vw, 20px);
+      font-size: clamp(1.4rem, 2vw, 1.7rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+    }
+
+    .connect p {
+      margin: 0;
+      max-width: 52ch;
+      font-size: clamp(0.9375rem, 1.02vw, 1.0313rem);
+      line-height: 1.66;
+      color: var(--body);
+    }
+
+    .connect p + p { margin-top: 12px; }
+
+    .connect p.is-close {
+      margin-top: 16px;
+      color: var(--ink);
+      font-size: clamp(1.0313rem, 1.25vw, 1.15rem);
+      font-weight: 500;
+    }
+
+    .connect__cta {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 1.2rem;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-    }
-    .icon-box svg { width: 30px; height: 30px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-    .card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.6rem; }
-    .card p  { font-size: 0.95rem; color: var(--subtext); line-height: 1.6; margin-bottom: 1rem; }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .tag {
-      padding: 0.25rem 0.75rem;
+      margin-top: clamp(22px, 2.6vw, 32px);
+      padding: 14px 28px 15px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      background: var(--tag-bg);
-      color: var(--tag-text);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      transition: transform 160ms var(--ease-out);
     }
 
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--subtext);
-      font-size: 0.9rem;
+    @media (hover: hover) and (pointer: fine) {
+      .connect__cta:hover { transform: translateY(-1px); }
     }
 
-    /* Stagger delays */
-    .card:nth-child(1) { animation-delay: 0.05s; }
-    .card:nth-child(2) { animation-delay: 0.10s; }
-    .card:nth-child(3) { animation-delay: 0.15s; }
-    .card:nth-child(4) { animation-delay: 0.20s; }
-    .card:nth-child(5) { animation-delay: 0.25s; }
-    .card:nth-child(6) { animation-delay: 0.30s; }
-    .card:nth-child(7) { animation-delay: 0.35s; }
-    .card:nth-child(8) { animation-delay: 0.40s; }
+    .connect__cta:active { transform: translateY(0) scale(0.985); }
+
+    /* ---------- About art ---------- */
+
+    .art__float {
+      animation: art-float 6.4s var(--ease-in-out) infinite alternate;
+      will-change: transform;
+    }
+
+    .art__wave {
+      transform-box: fill-box;
+      transform-origin: 50% 92%;
+      animation: art-wave 2.9s var(--ease-in-out) infinite alternate;
+    }
+
+    .art__spark { animation: art-spark 3.4s ease-in-out infinite; }
+    .art__spark:nth-of-type(2) { animation-delay: 0.3s; }
+    .art__spark:nth-of-type(3) { animation-delay: 0.55s; }
+
+    .art__node {
+      animation: art-node 4.4s var(--ease-in-out) infinite alternate;
+    }
+
+    .art__pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: art-breathe 5.4s var(--ease-in-out) infinite alternate;
+    }
+
+    .art__press-l { animation: art-press-l 3.2s var(--ease-in-out) infinite alternate; }
+    .art__press-r { animation: art-press-r 3.2s var(--ease-in-out) infinite alternate; }
+
+    /* ---------- Art motion ---------- */
+
+    @keyframes art-float {
+      from { transform: translateY(2px); }
+      to   { transform: translateY(-9px); }
+    }
+
+    @keyframes art-wave {
+      from { transform: rotate(-5deg); }
+      to   { transform: rotate(7deg); }
+    }
+
+    @keyframes art-spark {
+      0%, 52%, 100% { opacity: 0; }
+      62%, 76%      { opacity: 1; }
+      88%           { opacity: 0; }
+    }
+
+    @keyframes art-node {
+      from { opacity: 0.35; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes art-breathe {
+      from { transform: scale(1); }
+      to   { transform: scale(1.028); }
+    }
+
+    @keyframes art-press-l {
+      from { transform: translateX(0); }
+      to   { transform: translateX(0.6px); }
+    }
+
+    @keyframes art-press-r {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-0.6px); }
+    }
+
+    /* ---------- End ---------- */
+
+    .end {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px var(--pad) 36px;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      letter-spacing: 0.075em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .end a { transition: color 180ms ease; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .end a:hover { color: var(--ink); }
+    }
+
+    /* ---------- Responsive ---------- */
+
+    @media (min-width: 620px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1150px) {
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .foot { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+      .foot > .meta { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --pad: 20px; --fs-name: min(11.9vw, 24svh); }
+      .stage { min-height: 640px; }
+      .meta { font-size: 9.5px; letter-spacing: 0.06em; }
+      .foot { grid-template-columns: 1fr; justify-items: center; }
+      .foot > .meta { display: none; }
+      .seal { width: clamp(112px, 27vw, 180px); }
+      .slogan { max-width: 30ch; font-size: 13.5px; }
+      .work__head { display: block; }
+      .work__note { margin-top: 8px; }
+      .end { display: grid; gap: 8px; padding-bottom: 28px; }
+      .about__row + .about__row { margin-top: 40px; }
+      .about__row > .about__art { width: 108px; margin-bottom: 14px; }
+      .about__connect { margin-top: 42px; padding-top: 26px; }
+      .intro { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr 1fr; }
+      .intro strong { font-size: clamp(30px, 11vw, 54px); }
+      .intro p { font-size: clamp(16px, 5.4vw, 26px); max-width: 20ch; }
+      .intro__panel--a { animation-name: intro-up; }
+      .intro__panel--b { animation-name: intro-down; }
+      .intro.is-done .intro__panel--a { animation-name: intro-up; }
+      .intro.is-done .intro__panel--b { animation-name: intro-down; }
+    }
+
+    @media (max-height: 520px) and (orientation: landscape) and (max-width: 900px) {
+      .stage { min-height: 0; height: 100svh; }
+      :root { --fs-name: 9.5vw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .seal { animation: none; }
+      .seal::after { animation: none; opacity: 0; }
+      .intro { animation: none; display: none; }
+      .art__float,
+      .art__wave,
+      .art__spark,
+      .art__node,
+      .art__pulse,
+      .art__press-l,
+      .art__press-r { animation: none; }
+      .art__signal { display: none; }
+      .connect__cta:hover,
+      .connect__cta:active { transform: none; }
+    }
   </style>
 </head>
 <body>
 
-  <button id="toggle" onclick="toggleDark()" title="Cambiar tema">🌙</button>
-
-  <div class="hero">
-    <div class="avatar">SD</div>
-    <h1>Santiago Díaz</h1>
-    <p>Desarrollador de software en formación enfocado en inteligencia artificial, educación y proyectos tecnológicos.</p>
-    <div class="socials">
-      <a class="social-link" href="https://github.com/SantiagoDiaz7052/santiagodiaz.github.io" target="_blank" title="GitHub">
-        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-      </a>
+  <div class="intro" id="intro">
+    <div class="intro__panel intro__panel--a">
+      <strong>Santiago Díaz</strong>
     </div>
+    <div class="intro__panel intro__panel--b">
+      <p>Construyo software que hace el trabajo repetitivo por ti.</p>
+    </div>
+    <button class="intro__skip" id="skip" type="button">Omitir</button>
   </div>
 
-  <h2 class="section-title">Proyectos</h2>
-
-  <div class="grid">
-
-    <!-- Zelic -->
-    <div class="card" style="background-image: radial-gradient(circle at 20% 50%, rgba(147,51,234,0.08) 0%, transparent 60%)">
-      <div class="card-glow" style="background: linear-gradient(135deg,#a855f7,#ec4899,#ef4444)"></div>
-      <div class="card-border" style="background: linear-gradient(135deg,#a855f7,#ec4899,#ef4444)"></div>
-      <div class="icon-box" style="background: linear-gradient(135deg,#a855f7,#ec4899,#ef4444)">
-        <svg viewBox="0 0 24 24"><path d="M12 3l1.5 3 3.5.5-2.5 2.5.5 3.5L12 11l-3 1.5.5-3.5L7 6.5l3.5-.5z"/><path d="M12 14v8M8 17l4 5 4-5"/></svg>
+  <header class="stage">
+    <div class="meta">
+      <div class="meta__block">
+        <span><b>Desarrollador de software</b></span>
+        <span>Girardot, Colombia</span>
       </div>
-      <h3>Zelic</h3>
-      <p>Más que un asistente... Un compañero que vive en tu pc.</p>
-      <div class="tags">
-        <span class="tag">IA</span>
-        <span class="tag">Productividad</span>
-        <span class="tag">Automatización</span>
-        <span class="tag">Acompañamiento</span>
-      </div>
-      <!-- Enlace a la página web oficial -->
-      <a href="https://zelic.onrender.com/" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 1rem; color: #06b6d4; font-weight: 600; text-decoration: none; font-size: 0.9rem;">
-        Visitar sitio web oficial →
-      </a>
-    </div>
-
-<!-- StarBOT / BOY -->
-    <div class="card" style="background-image: repeating-linear-gradient(45deg, rgba(6,182,212,0.04) 0px, rgba(6,182,212,0.04) 2px, transparent 2px, transparent 10px)">
-      <div class="card-glow" style="background: linear-gradient(135deg,#3b82f6,#06b6d4,#14b8a6)"></div>
-      <div class="card-border" style="background: linear-gradient(135deg,#3b82f6,#06b6d4,#14b8a6)"></div>
-      <div class="icon-box" style="background: linear-gradient(135deg,#3b82f6,#06b6d4,#14b8a6)">
-        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M12 2a4 4 0 0 1 4 4v5H8V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="16" r="1" fill="white"/><circle cx="15" cy="16" r="1" fill="white"/></svg>
-      </div>
-      <h3>BOY</h3>
-      <p>La secretaria virtual para clubes deportivos: atención, gestión y automatización por WhatsApp.</p>
-      <div class="tags">
-        <span class="tag">WhatsApp API</span>
-        <span class="tag">Automatización</span>
-        <span class="tag">Deportes</span>
-      </div>
-      <!-- Enlace a la página web oficial -->
-      <a href="https://secretariaboy.com" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 1rem; color: #06b6d4; font-weight: 600; text-decoration: none; font-size: 0.9rem;">
-        Visitar sitio web oficial →
-      </a>
-    </div>
-
-
-    <!-- Transmisiones -->
-    <div class="card" style="background-image: radial-gradient(circle at 80% 20%, rgba(16,185,129,0.09) 0%, transparent 55%)">
-      <div class="card-glow" style="background: linear-gradient(135deg,hsl(0, 97%, 46%),#ffffff,#e40303)"></div>
-      <div class="card-border" style="background: linear-gradient(135deg,#cc1919,#ffffff,#ff0000)"></div>
-      <div class="icon-box" style="background: linear-gradient(135deg,rgb(219, 4, 4),#ffffff,#f10000)">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9.5 3h5M12 3v2"/></svg>
-      </div>
-      <h3>Cronodeportivo</h3>
-      <p>Sistema técnico para eventos deportivos en tiempo real y Software de fotoceldas para medición precisa de tiempos en competencias.</p>
-      <div class="tags">
-        <span class="tag">Streaming</span>
-        <span class="tag">Tiempo Real</span>
-        <span class="tag">Eventos</span>
-      </div>
-      <!-- Enlace a la página web oficial -->
-      <a href="https://cronodeportivo.co" target="_blank" rel="noopener noreferrer" style="display: inline-block; margin-top: 1rem; color: #06b6d4; font-weight: 600; text-decoration: none; font-size: 0.9rem;">
-        Visitar sitio web oficial →
-      </a>
-    </div>
-
-    <!-- TRADING -->
-    <div class="card" style="background-image: repeating-linear-gradient(45deg, rgba(6,182,212,0.04) 0px, rgba(6,182,212,0.04) 2px, transparent 2px, transparent 10px)">
-      <div class="card-glow" style="background: linear-gradient(135deg,#ff0000,#00ff00,#207206)"></div>
-      <div class="card-border" style="background: linear-gradient(135deg,#ff0000,#00ff37,#06550a)"></div>
-      <div class="icon-box" style="background: linear-gradient(135deg,#ff0000,#00ff22,#045504)">
-        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M12 2a4 4 0 0 1 4 4v5H8V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="16" r="1" fill="white"/><circle cx="15" cy="16" r="1" fill="white"/></svg>
-      </div>
-      <h3>TRADING-IA</h3>
-      <p>AgenteIA de trading que opera automaticamente.</p>
-      <div class="tags">
-        <span class="tag">Trading</span>
-        <span class="tag">Automatización</span>
+      <div class="meta__block meta__block--right">
+        <span><b>Disponible para proyectos</b></span>
+        <span>2026</span>
       </div>
     </div>
 
-
-    <!-- Publicidad -->
-    <div class="card" style="background-image: repeating-linear-gradient(135deg, rgba(236,72,153,0.04) 0px, rgba(236,72,153,0.04) 2px, transparent 2px, transparent 12px)">
-      <div class="card-glow" style="background: linear-gradient(135deg,#f43f5e,#d946ef,#7c3aed)"></div>
-      <div class="card-border" style="background: linear-gradient(135deg,#f43f5e,#d946ef,#7c3aed)"></div>
-      <div class="icon-box" style="background: linear-gradient(135deg,#f43f5e,#d946ef,#7c3aed)">
-        <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-      </div>
-      <h3>Publicidad y Videos</h3>
-      <p>Creación de contenido publicitario y material visual para redes sociales.</p>
-      <div class="tags">
-        <span class="tag">Marketing</span>
-        <span class="tag">Diseño</span>
-        <span class="tag">Redes Sociales</span>
-      </div>
+    <div class="core">
+      <div class="seal" aria-hidden="true"><span>SD</span></div>
+      <h1 class="name">Santiago Díaz</h1>
     </div>
 
-    <!-- Mantenimiento -->
-    <div class="card" style="background-image: linear-gradient(45deg, rgba(71,85,105,0.07) 25%, transparent 25%)">
-      <div class="card-glow" style="background: linear-gradient(135deg,#475569,#334155,#1e293b)"></div>
-      <div class="card-border" style="background: linear-gradient(135deg,#475569,#334155,#1e293b)"></div>
-      <div class="icon-box" style="background: linear-gradient(135deg,#475569,#334155,#1e293b)">
-        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-      </div>
-      <h3>Mantenimiento de PCs</h3>
-      <p>Servicio profesional de mantenimiento, diagnóstico y reparación de computadores.</p>
-      <div class="tags">
-        <span class="tag">Hardware</span>
-        <span class="tag">Reparación</span>
-        <span class="tag">Soporte</span>
-      </div>
-    </div>
+    <p class="slogan"><b>Desarrollador de 16 años.</b> Automatizo procesos, construyo software a la medida y resuelvo cuellos de botella para negocios y eventos.</p>
 
-
-    <!-- Arduino -->
-    <div class="card" style="background-image: repeating-linear-gradient(90deg, rgba(99,102,241,0.04) 0px, rgba(99,102,241,0.04) 1px, transparent 1px, transparent 20px)">
-      <div class="card-glow" style="background: linear-gradient(135deg,#6366f1,#a855f7,#ec4899)"></div>
-      <div class="card-border" style="background: linear-gradient(135deg,#6366f1,#a855f7,#ec4899)"></div>
-      <div class="icon-box" style="background: linear-gradient(135deg,#6366f1,#a855f7,#ec4899)">
-        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 12h6M12 9v6"/><circle cx="8" cy="8" r="1" fill="white"/><circle cx="16" cy="8" r="1" fill="white"/></svg>
+    <div class="foot">
+      <div class="meta">
+        <div class="meta__block">
+          <span><b>Productos propios</b></span>
+          <span>Zelic, BOY, Cronodeportivo</span>
+        </div>
       </div>
-      <h3>Arduino</h3>
-      <p>Control y construcción de placas Arduino con integración Python para IoT.</p>
-      <div class="tags">
-        <span class="tag">IoT</span>
-        <span class="tag">Python</span>
-        <span class="tag">Hardware</span>
+
+      <nav class="dock" aria-label="Contacto y navegación">
+        <a href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20te%20escribo%20desde%20tu%20portafolio." target="_blank" rel="noopener noreferrer">Escríbeme</a>
+        <a href="https://github.com/SantiagoDiaz7052" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#proyectos">Proyectos</a>
+        <button class="dock__theme" id="theme" type="button" aria-pressed="false" aria-label="Cambiar tema">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6l1.6-1.6M18 6l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"/></svg>
+        </button>
+      </nav>
+
+      <div class="meta meta__block--right">
+        <div class="meta__block">
+          <span><b>Contacto</b></span>
+          <a href="https://wa.me/573112312155" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
       </div>
     </div>
+  </header>
 
-    <!-- Gestión de Eventos -->
-    <div class="card" style="background-image: radial-gradient(circle at 50% 50%, rgba(245,158,11,0.07) 0%, transparent 55%)">
-      <div class="card-glow" style="background: linear-gradient(135deg,#eab308,#f59e0b,#ea580c)"></div>
-      <div class="card-border" style="background: linear-gradient(135deg,#eab308,#f59e0b,#ea580c)"></div>
-      <div class="icon-box" style="background: linear-gradient(135deg,#eab308,#f59e0b,#ea580c)">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+  <main class="work" id="proyectos">
+    <div class="work__inner">
+      <div class="work__head">
+        <h2>Servicios & Proyectos</h2>
+        <p class="work__note">Soluciones en producción y desarrollo</p>
       </div>
-      <h3>Gestión de Eventos</h3>
-      <p>Plataforma para pagos, inscripciones y consultas de bases de datos en eventos.</p>
-      <div class="tags">
-        <span class="tag">BD</span>
-        <span class="tag">Pagos</span>
-        <span class="tag">Eventos</span>
+
+      <!-- SECCIÓN 1: SOLUCIONES PARA CLIENTES -->
+      <div class="work__section-title">
+        <h3>Soluciones listas para tu negocio</h3>
+        <span>Lo que puedes contratar hoy</span>
+      </div>
+
+      <div class="grid">
+
+        <a class="card" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20quiero%20crear%20una%20p%C3%A1gina%20web%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" style="--accent:#12855f">
+          <span class="card__label">Desarrollo Web</span>
+          <h3 class="card__title">Páginas Web para Negocios</h3>
+          <p class="card__desc">Sitios web rápidos, elegantes y adaptados al celular para negocios, academias y marcas que quieren verse profesionales y recibir clientes directo a WhatsApp.</p>
+          <div class="card__impact"><span class="card__badge"></span> Carga instantánea / Sin plantillas pesadas</div>
+          <span class="card__cta">Cotizar por WhatsApp<svg class="card__icon card__icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51a12.8 12.8 0 0 0-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42Z"/></svg></span>
+        </a>
+
+        <a class="card" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20tengo%20un%20evento%20deportivo%20y%20necesito%20digitalizar%20inscripciones%20y%20tiempos." target="_blank" rel="noopener noreferrer" style="--accent:#c2543a">
+          <span class="card__label">Eventos & Torneos</span>
+          <h3 class="card__title">Inscripciones & Cronometraje</h3>
+          <p class="card__desc">Plataforma web para cobro de inscripciones, publicación de tiempos en vivo y eliminación total de planillas en papel.</p>
+          <div class="card__impact"><span class="card__badge"></span> Caso real: Cronodeportivo</div>
+          <span class="card__cta">Cotizar por WhatsApp<svg class="card__icon card__icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51a12.8 12.8 0 0 0-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42Z"/></svg></span>
+        </a>
+
+        <a class="card" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20quiero%20cotizar%20un%20paquete%20de%20videos%20para%20redes." target="_blank" rel="noopener noreferrer" style="--accent:#b0447a">
+          <span class="card__label">Audiovisual & Marcas</span>
+          <h3 class="card__title">Producción de Video para Redes</h3>
+          <p class="card__desc">Grabación en campo y edición dinámica pensada para retención de audiencia en Instagram y TikTok. Con cámara Insta360 GO 3S y audio limpio.</p>
+          <div class="card__impact"><span class="card__badge"></span> Paquetes por pieza o mensual</div>
+          <span class="card__cta">Pedir cotización<svg class="card__icon card__icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51a12.8 12.8 0 0 0-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42Z"/></svg></span>
+        </a>
+
+        <a class="card" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20necesito%20desarrollar%20una%20herramienta%20o%20software%20a%20la%20medida." target="_blank" rel="noopener noreferrer" style="--accent:#3f5bd9">
+          <span class="card__label">Desarrollo a la medida</span>
+          <h3 class="card__title">Software & Herramientas Web</h3>
+          <p class="card__desc">Desde scripts internos para automatizar tareas repetitivas en tu computador hasta paneles administrativos en la nube con bases de datos seguras.</p>
+          <div class="card__impact"><span class="card__badge"></span> Python / SQL / APIs / Web</div>
+          <span class="card__cta">Hablar de mi idea<svg class="card__icon card__icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51a12.8 12.8 0 0 0-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42Z"/></svg></span>
+        </a>
+
+      </div>
+
+      <!-- SECCIÓN 2: LABORATORIO Y SISTEMAS COMPLEJOS -->
+      <div class="work__section-title">
+        <h3>Laboratorio & Arquitectura</h3>
+        <span>Investigación propia y sistemas avanzados</span>
+      </div>
+
+      <div class="grid">
+
+        <a class="card" href="https://zelic.onrender.com/" target="_blank" rel="noopener noreferrer" style="--accent:#3f5bd9">
+          <span class="card__label">Inteligencia artificial</span>
+          <h3 class="card__title">Zelic</h3>
+          <p class="card__desc">Compañera de IA personal, local y multidispositivo con KERNEL operativo y ALMA (identidad, deliberación y memoria selectiva).</p>
+          <div class="card__impact"><span class="card__badge"></span> Proyecto insignia personal</div>
+          <span class="card__cta">Ver despliegue<svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M10 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V14"/></svg></span>
+        </a>
+
+        <article class="card" style="--accent:#7b5ad6">
+          <span class="card__label">Algoritmos & Mercado</span>
+          <h3 class="card__title">Trading cuantitativo</h3>
+          <p class="card__desc">Backtesting, agentes autónomos y análisis sistemático de datos de mercado con Python. Sin indicadores mágicos: gestión estricta de riesgo.</p>
+          <div class="card__impact"><span class="card__badge"></span> Simulación y análisis</div>
+          <span class="card__cta card__cta--muted">En pruebas</span>
+        </article>
+
+        <article class="card" style="--accent:#0f7a8a">
+          <span class="card__label">Arquitectura de bots</span>
+          <h3 class="card__title">BOY — Secretaría Virtual</h3>
+          <p class="card__desc">Sistema automatizado para recepción de inscripciones y validación de comprobantes. En proceso de homologación de API empresarial.</p>
+          <div class="card__impact"><span class="card__badge"></span> Meta API / Supabase / Python</div>
+          <span class="card__cta card__cta--muted">En homologación</span>
+        </article>
+
+        <a class="card" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20necesito%20mantenimiento%20o%20revisi%C3%B3n%20de%20un%20computador." target="_blank" rel="noopener noreferrer" style="--accent:#5a6b7d">
+          <span class="card__label">Soporte local</span>
+          <h3 class="card__title">Optimización & Soporte PC</h3>
+          <p class="card__desc">Diagnóstico de rendimiento, limpieza profunda y optimización para estaciones de trabajo y equipos personales en Girardot.</p>
+          <div class="card__impact"><span class="card__badge"></span> Presencial en Girardot</div>
+          <span class="card__cta">Pedir cita<svg class="card__icon card__icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51a12.8 12.8 0 0 0-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42Z"/></svg></span>
+        </a>
+
       </div>
     </div>
+  </main>
 
-  </div>
+  <section class="about" id="sobre-mi" aria-labelledby="about-title">
+    <svg class="sprig sprig--a" aria-hidden="true" viewBox="0 0 76 160">
+      <path d="M38 156c-6-26 4-52-2-78-4-20 2-40 8-58"/>
+      <path d="M37 120c11 2 19-2 23-12-10 0-19 4-23 12Z"/>
+      <path d="M37 98c-9 4-15 0-19-10 8 0 15 2 19 10Z"/>
+      <path d="M38 76c9 2 16-2 19-11-9 1-16 4-19 11Z"/>
+      <path d="M39 54c-8 4-14 1-18-8 8-1 14 1 18 8Z"/>
+      <path d="M45 22c0-10 4-17 11-20 1 10-3 18-11 20Z"/>
+    </svg>
 
-  <footer>Gmail: SantiDiaz7052@gmail.com</footer>
+    <svg class="sprig sprig--b" aria-hidden="true" viewBox="0 0 60 130">
+      <path d="M28 126c-4-20 4-38-1-58-4-16 2-30 7-42"/>
+      <path d="M27 100c9 1 15-3 18-11-8 0-15 3-18 11Z"/>
+      <path d="M27 80c-7 4-12 1-15-7 7-1 12 1 15 7Z"/>
+      <path d="M28 60c7 1 12-2 15-9-7 0-13 2-15 9Z"/>
+      <path d="M35 28c0-8 3-14 9-16 1 8-3 14-9 16Z"/>
+    </svg>
 
-  <footer>© 2026 Santiago Díaz — Desarrollador en formación</footer>
+    <svg class="sprig sprig--c" aria-hidden="true" viewBox="0 0 50 110">
+      <path d="M23 106c-3-16 3-30-1-46-3-12 2-24 6-34"/>
+      <path d="M22 86c8 1 13-3 16-10-7 0-13 3-16 10Z"/>
+      <path d="M22 66c-6 4-10 1-13-6 6-1 10 1 13 6Z"/>
+      <path d="M29 28c0-7 3-12 8-14 1 7-3 12-8 14Z"/>
+    </svg>
+
+    <div class="about__inner">
+
+      <div class="about__row">
+        <div class="about__art" style="--accent:#3f5bd9" aria-hidden="true">
+          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+            <g class="art__float">
+              <g transform="translate(100 106) scale(1.5) translate(-100 -106)">
+                <g class="art__wave">
+                  <path d="M56 134c-16 4-30-4-28-16 2-11 20-13 28-3 2-8 4-14 5-20l1-35a9 9 0 0 1 18 0v38q1.5 4 3 0V48a9 9 0 0 1 18 0v52q1.5 4 3 0V54a9 9 0 0 1 18 0v46q1.5 4 3 0V70a8 8 0 0 1 16 0c3 12 5 26 5 38 0 28-14 50-34 58-14 6-26 4-34 0-8-4-14-16-14-30Z" fill="var(--surface)"/>
+                </g>
+                <g stroke="var(--accent)" stroke-width="2.2">
+                  <path class="art__spark" d="M150 50l7-7"/>
+                  <path class="art__spark" d="M158 74l8-3"/>
+                  <path class="art__spark" d="M139 36l1-8"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="about__text">
+          <h2 class="about__heading" id="about-title">Hola, soy Santiago Díaz</h2>
+          <p class="is-lead">Soy desarrollador de software y creador de proyectos tecnológicos. Me interesa entender cómo funcionan las cosas, resolver problemas difíciles y convertir ideas en productos reales.</p>
+          <p>Desde pequeño he sentido curiosidad por construir, experimentar y descubrir cómo mejorar lo que ya existe. Con el tiempo, esa curiosidad me llevó al desarrollo de software, la inteligencia artificial y la automatización.</p>
+          <p>Hoy esa inquietud se traduce en proyectos propios, decisiones técnicas, errores que resolver y sistemas que construir desde cero.</p>
+        </div>
+      </div>
+
+      <div class="about__row">
+        <div class="about__art" style="--accent:#a9761d" aria-hidden="true">
+          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+            <g class="art__float">
+              <g transform="translate(100 100) scale(1.16) translate(-100 -100)">
+                <rect x="64" y="32" width="72" height="42" rx="10" fill="var(--surface)"/>
+                <rect x="30" y="126" width="72" height="42" rx="10" fill="var(--surface)"/>
+                <rect x="98" y="126" width="72" height="42" rx="10" fill="var(--surface)"/>
+                <path d="M100 74v12"/>
+                <path d="M66 86h68"/>
+                <path d="M66 86v40"/>
+                <path d="M78 46h28M78 57h18"/>
+                <path d="M44 141h28M44 152h16"/>
+                <path d="M112 141h28M112 152h16"/>
+                <path class="art__node" d="M134 86v40" stroke="var(--accent)" stroke-width="2.2"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="about__text">
+          <h3 class="about__sub">Áreas de interés</h3>
+          <ul class="about__areas">
+            <li>Desarrollo de software</li>
+            <li>Inteligencia artificial y agentes</li>
+            <li>Arquitectura de sistemas</li>
+            <li>Automatización</li>
+            <li>Bases de datos e infraestructura</li>
+            <li>Desarrollo de aplicaciones de escritorio y web</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="about__row">
+        <div class="about__art" style="--accent:#12855f" aria-hidden="true">
+          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <g class="art__float">
+              <g transform="translate(100 104) scale(1.32) translate(-100 -104)" stroke-width="2.3">
+                <g class="art__pulse">
+                  <path d="M100 42c-14 0-24 8-27 19-12 2-21 12-21 24 0 6 2 11 6 15-4 4-6 9-6 14 0 12 9 21 21 22 3 9 12 15 22 15h10c10 0 19-6 22-15 12-1 21-10 21-22 0-5-2-10-6-14 4-4 6-9 6-15 0-12-9-22-21-24-3-11-13-19-27-19Z" fill="var(--surface)"/>
+                  <path d="M100 48c-3 12 3 22 0 34s3 22 0 32 3 20 0 28"/>
+                  <path d="M84 60c7 3 7 10 1 14-4 3-4 8 0 10"/>
+                  <path d="M73 86c8-1 12 5 9 11-2 4 0 8 3 9"/>
+                  <path d="M82 118c6-4 12-1 13 5 1 4 4 6 7 6"/>
+                  <path d="M116 60c-7 3-7 10-1 14 4 3 4 8 0 10"/>
+                  <path d="M127 86c-8-1-12 5-9 11 2 4 0 8-3 9"/>
+                  <path d="M118 118c-6-4-12-1-13 5-1 4-4 6-7 6"/>
+                </g>
+                <circle class="art__signal" cx="0" cy="0" r="4" fill="var(--accent)" stroke="none">
+                  <animateMotion dur="7s" repeatCount="indefinite" path="M100 48c-3 12 3 22 0 34s3 22 0 32 3 20 0 28"/>
+                </circle>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="about__text">
+          <h3 class="about__sub">Mi forma de pensar</h3>
+          <p class="is-lead">Me interesa más construir que quedarme únicamente en la teoría.</p>
+          <p>Disfruto investigar un problema, probar ideas, entender por qué algo falla y encontrar una solución que realmente funcione.</p>
+          <p>Creo en construir con propósito, mantener las cosas tan simples como sea posible y mejorar a partir de la experiencia real. No se trata solo de escribir código, sino de entender qué se está construyendo, por qué y para quién.</p>
+        </div>
+      </div>
+
+      <div class="about__divider" aria-hidden="true"></div>
+
+      <div class="about__connect">
+        <div class="connect">
+          <div class="about__art about__art--small" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <g class="art__float">
+                <g transform="translate(28 28) scale(6)" stroke-width="0.64">
+                  <g class="art__press-l">
+                    <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
+                    <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
+                    <path d="M3 4h8"/>
+                  </g>
+                  <g class="art__press-r">
+                    <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
+                    <path d="m21 3 1 11h-2"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <h3>Conectemos</h3>
+          <p>Me interesa conocer a personas que construyen, experimentan y comparten ideas. Siempre hay algo nuevo que aprender y algún problema interesante por resolver.</p>
+          <p>Este perfil reúne parte de mi recorrido como desarrollador y los proyectos en los que he convertido mis ideas en realidad.</p>
+          <p class="is-close">Y todavía queda mucho por construir.</p>
+
+          <a class="connect__cta" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20vi%20tu%20portafolio%20y%20quiero%20colaborar%20contigo." target="_blank" rel="noopener noreferrer">Contactemos</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="end">
+    <span>© 2026 Santiago Díaz</span>
+    <a href="https://github.com/SantiagoDiaz7052" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
 
   <script>
-    function toggleDark() {
-      const dark = document.body.classList.toggle('dark');
-      document.getElementById('toggle').textContent = dark ? '☀️' : '🌙';
-    }
+    (function () {
+      var intro = document.getElementById('intro');
+      var skip = document.getElementById('skip');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var timer = 0;
+
+      function removeIntro() {
+        document.body.classList.remove('is-intro');
+        if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+        intro = null;
+      }
+
+      if (intro) {
+        if (reduce) {
+          removeIntro();
+        } else {
+          document.body.classList.add('is-intro');
+          timer = window.setTimeout(removeIntro, 3400);
+          skip.addEventListener('click', function () {
+            if (!intro) return;
+            window.clearTimeout(timer);
+            intro.classList.add('is-done');
+            document.body.classList.remove('is-intro');
+            window.setTimeout(removeIntro, 660);
+          });
+        }
+      }
+
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('theme');
+
+      function syncTheme() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        if (themeBtn) themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      }
+      syncTheme();
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var dark = root.getAttribute('data-theme') === 'dark';
+          if (dark) {
+            root.removeAttribute('data-theme');
+          } else {
+            root.setAttribute('data-theme', 'dark');
+          }
+          try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
+          syncTheme();
+        });
+      }
+    })();
   </script>
 
 </body>
