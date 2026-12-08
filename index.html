@@ -289,6 +289,8 @@
       color: var(--ink);
     }
 
+    .name span { display: inline; }
+
     /* ---------- Seal ---------- */
 
     .seal {
@@ -346,6 +348,11 @@
     @keyframes float {
       0%, 100% { transform: translate(-50%, 0); }
       50%      { transform: translate(-50%, -12px); }
+    }
+
+    @keyframes float-mobile {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-9px); }
     }
 
     @keyframes sweep {
@@ -937,24 +944,143 @@
 
     @media (min-width: 1150px) {
       .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+      /* Cinco tarjetas: una fila completa, sin huecos. */
+      .grid--five {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(10px, 1.1vw, 15px);
+      }
+
+      .grid--five > .card {
+        flex: 1 1 calc((100% - 4 * clamp(10px, 1.1vw, 15px)) / 5);
+        max-width: calc((100% - 4 * clamp(10px, 1.1vw, 15px)) / 5);
+      }
     }
 
     @media (max-width: 900px) {
+      .stage {
+        grid-template-rows: auto auto auto auto;
+        align-content: space-between;
+      }
+
       .foot { grid-template-columns: minmax(0, 1fr); justify-items: center; }
       .foot > .meta { display: none; }
+
+      /* Hero apilado: sello, nombre en dos líneas, descripción. */
+      .core {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(16px, 2.5vh, 28px);
+        padding-block: clamp(14px, 2.4vh, 30px);
+        margin-inline: 0;
+      }
+
+      .seal {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        order: -1;
+        width: clamp(160px, 26vw, 224px);
+        transform: none;
+        animation: float-mobile 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        will-change: transform;
+      }
+
+      .seal span { font-size: clamp(38px, 5.4vw, 62px); }
+
+      .name {
+        font-size: clamp(2.9rem, 9vw, 4.6rem);
+        line-height: 0.9;
+        letter-spacing: -0.05em;
+        white-space: normal;
+      }
+
+      .name span { display: block; }
+
+      .slogan { margin-top: clamp(16px, 2.2vh, 24px); }
     }
 
     @media (max-width: 640px) {
-      :root { --pad: 20px; --fs-name: min(11.9vw, 24svh); }
-      .stage { min-height: 640px; }
-      .meta { font-size: 9.5px; letter-spacing: 0.06em; }
-      .foot { grid-template-columns: 1fr; justify-items: center; }
+      :root { --pad: 20px; }
+
+      .stage {
+        min-height: 100svh;
+        padding-top: clamp(22px, 4vh, 40px);
+        padding-bottom: clamp(18px, 3vh, 30px);
+      }
+
+      .meta { font-size: 9.5px; letter-spacing: 0.05em; gap: 16px; }
+      .meta__block { max-width: 46%; }
+
+      /* Columna: sello, Santiago, Díaz, descripción. */
+      .core {
+        gap: clamp(14px, 2.6vh, 24px);
+        padding-block: clamp(10px, 2.4vh, 26px);
+      }
+
+      .seal { width: clamp(158px, 46vw, 210px); }
+
+      .seal span { font-size: clamp(40px, 12.6vw, 60px); }
+
+      .name {
+        font-size: clamp(2.9rem, 14.4vw, 4.35rem);
+      }
+
+      .name span { display: block; }
+
+      .slogan {
+        margin-top: clamp(16px, 2.6vh, 24px);
+        max-width: 34ch;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .foot {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 14px;
+        padding-top: clamp(18px, 3vh, 26px);
+      }
+
       .foot > .meta { display: none; }
-      .seal { width: clamp(112px, 27vw, 180px); }
-      .slogan { max-width: 30ch; font-size: 13.5px; }
+
+      .dock {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+        padding: 5px;
+      }
+
+      .dock a,
+      .dock button {
+        padding: 11px 13px;
+        font-size: 12px;
+      }
+
+      .dock button.dock__theme {
+        width: 38px;
+        height: 38px;
+        margin-left: 0;
+        border-radius: 999px;
+      }
+
+      .dock button.dock__theme::before { display: none; }
+
       .work__head { display: block; }
       .work__note { margin-top: 8px; }
-      .end { display: grid; gap: 8px; padding-bottom: 28px; }
+      .work__section-title { display: block; }
+      .work__section-title span { display: block; margin-top: 6px; }
+      .end {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 22px var(--pad) 30px;
+        text-align: center;
+      }
       .about__row + .about__row { margin-top: 40px; }
       .about__row > .about__art { width: 108px; margin-bottom: 14px; }
       .about__connect { margin-top: 42px; padding-top: 26px; }
@@ -1016,7 +1142,7 @@
 
     <div class="core">
       <div class="seal" aria-hidden="true"><span>SD</span></div>
-      <h1 class="name">Santiago Díaz</h1>
+      <h1 class="name"><span>Santiago</span> <span>Díaz</span></h1>
     </div>
 
     <p class="slogan"><b>Desarrollador de 16 años.</b> Automatizo procesos, construyo software a la medida y resuelvo cuellos de botella para negocios y eventos.</p>
@@ -1097,13 +1223,13 @@
 
       </div>
 
-      <!-- SECCIÓN 2: LABORATORIO Y SISTEMAS COMPLEJOS -->
+      <!-- SECCIÓN 2: PROYECTOS PROPIOS Y ARQUITECTURA -->
       <div class="work__section-title">
-        <h3>Laboratorio & Arquitectura</h3>
-        <span>Investigación propia y sistemas avanzados</span>
+        <h3>Proyectos propios y arquitectura</h3>
+        <span>Diseño, sistemas e investigación</span>
       </div>
 
-      <div class="grid">
+      <div class="grid grid--five">
 
         <a class="card" href="https://zelic.onrender.com/" target="_blank" rel="noopener noreferrer" style="--accent:#3f5bd9">
           <span class="card__label">Inteligencia artificial</span>
@@ -1121,13 +1247,21 @@
           <span class="card__cta card__cta--muted">En pruebas</span>
         </article>
 
-        <article class="card" style="--accent:#0f7a8a">
+        <a class="card" href="https://secretariaboy.com" target="_blank" rel="noopener noreferrer" style="--accent:#0f7a8a">
           <span class="card__label">Arquitectura de bots</span>
           <h3 class="card__title">BOY — Secretaría Virtual</h3>
-          <p class="card__desc">Sistema automatizado para recepción de inscripciones y validación de comprobantes. En proceso de homologación de API empresarial.</p>
-          <div class="card__impact"><span class="card__badge"></span> Meta API / Supabase / Python</div>
-          <span class="card__cta card__cta--muted">En homologación</span>
-        </article>
+          <p class="card__desc">Sistema automatizado para recepción de inscripciones y validación de comprobantes. En proceso de homologación de API empresarial (Meta API, Supabase y Python).</p>
+          <div class="card__impact"><span class="card__badge"></span> En homologación</div>
+          <span class="card__cta">Ver el sitio<svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M10 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V14"/></svg></span>
+        </a>
+
+        <a class="card" href="https://cronodeportivo.co" target="_blank" rel="noopener noreferrer" style="--accent:#c2543a">
+          <span class="card__label">Eventos & cronometraje</span>
+          <h3 class="card__title">Cronodeportivo</h3>
+          <p class="card__desc">Plataforma de inscripciones y resultados en vivo para competencias de patinaje. Operada en torneos reales, sin planillas en papel.</p>
+          <div class="card__impact"><span class="card__badge"></span> En producción</div>
+          <span class="card__cta">Ver el sitio<svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M10 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V14"/></svg></span>
+        </a>
 
         <a class="card" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20necesito%20mantenimiento%20o%20revisi%C3%B3n%20de%20un%20computador." target="_blank" rel="noopener noreferrer" style="--accent:#5a6b7d">
           <span class="card__label">Soporte local</span>
