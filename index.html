@@ -502,6 +502,26 @@
       gap: clamp(10px, 1.1vw, 15px);
     }
 
+    /* Carrusel de proyectos secundarios. */
+    .rail {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(256px, 82%);
+      gap: clamp(10px, 1.1vw, 15px);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+
+    .rail::-webkit-scrollbar { height: 6px; }
+    .rail::-webkit-scrollbar-track { background: transparent; }
+    .rail::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+
+    .rail > .card { scroll-snap-align: start; }
+
     .card {
       --accent: #3f5bd9;
       display: flex;
@@ -940,23 +960,12 @@
 
     @media (min-width: 620px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rail { grid-auto-columns: minmax(300px, 46%); }
     }
 
     @media (min-width: 1150px) {
       .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-      /* Cinco tarjetas: una fila completa, sin huecos. */
-      .grid--five {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: clamp(10px, 1.1vw, 15px);
-      }
-
-      .grid--five > .card {
-        flex: 1 1 calc((100% - 4 * clamp(10px, 1.1vw, 15px)) / 5);
-        max-width: calc((100% - 4 * clamp(10px, 1.1vw, 15px)) / 5);
-      }
+      .rail { grid-auto-columns: calc((100% - clamp(10px, 1.1vw, 15px)) / 2); }
     }
 
     @media (max-width: 900px) {
@@ -1229,7 +1238,7 @@
         <span>Diseño, sistemas e investigación</span>
       </div>
 
-      <div class="grid grid--five">
+      <div class="grid">
 
         <a class="card" href="https://zelic.onrender.com/" target="_blank" rel="noopener noreferrer" style="--accent:#3f5bd9">
           <span class="card__label">Inteligencia artificial</span>
@@ -1238,14 +1247,6 @@
           <div class="card__impact"><span class="card__badge"></span> Proyecto insignia personal</div>
           <span class="card__cta">Ver despliegue<svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M10 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V14"/></svg></span>
         </a>
-
-        <article class="card" style="--accent:#7b5ad6">
-          <span class="card__label">Algoritmos & Mercado</span>
-          <h3 class="card__title">Trading cuantitativo</h3>
-          <p class="card__desc">Backtesting, agentes autónomos y análisis sistemático de datos de mercado con Python. Sin indicadores mágicos: gestión estricta de riesgo.</p>
-          <div class="card__impact"><span class="card__badge"></span> Simulación y análisis</div>
-          <span class="card__cta card__cta--muted">En pruebas</span>
-        </article>
 
         <a class="card" href="https://secretariaboy.com" target="_blank" rel="noopener noreferrer" style="--accent:#0f7a8a">
           <span class="card__label">Arquitectura de bots</span>
@@ -1262,6 +1263,31 @@
           <div class="card__impact"><span class="card__badge"></span> En producción</div>
           <span class="card__cta">Ver el sitio<svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M10 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V14"/></svg></span>
         </a>
+
+        <a class="card" href="https://santiagodiaz7052.github.io/demos/" target="_blank" rel="noopener noreferrer" style="--accent:#a9761d">
+          <span class="card__label">Propuestas de diseño</span>
+          <h3 class="card__title">Demos</h3>
+          <p class="card__desc">Páginas completas hechas como propuesta para negocios locales: una barbería con reserva de citas y un centro de estética con tratamientos y agenda.</p>
+          <div class="card__impact"><span class="card__badge"></span> Barbería · Centro de estética</div>
+          <span class="card__cta">Ver demos<svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M10 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V14"/></svg></span>
+        </a>
+
+      </div>
+
+      <div class="work__section-title">
+        <h3>Más proyectos</h3>
+        <span>Desliza para ver</span>
+      </div>
+
+      <div class="rail">
+
+        <article class="card" style="--accent:#7b5ad6">
+          <span class="card__label">Algoritmos & Mercado</span>
+          <h3 class="card__title">Trading cuantitativo</h3>
+          <p class="card__desc">Backtesting, agentes autónomos y análisis sistemático de datos de mercado con Python. Sin indicadores mágicos: gestión estricta de riesgo.</p>
+          <div class="card__impact"><span class="card__badge"></span> Simulación y análisis</div>
+          <span class="card__cta card__cta--muted">En pruebas</span>
+        </article>
 
         <a class="card" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20necesito%20mantenimiento%20o%20revisi%C3%B3n%20de%20un%20computador." target="_blank" rel="noopener noreferrer" style="--accent:#5a6b7d">
           <span class="card__label">Soporte local</span>
