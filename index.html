@@ -502,39 +502,110 @@
       gap: clamp(10px, 1.1vw, 15px);
     }
 
-    /* Carrusel de proyectos secundarios. */
-    .rail-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin: clamp(30px, 3.4vw, 46px) 0 12px;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
+    /* Barra de proyectos secundarios: pestañas que despliegan. */
+    .more {
+      margin-top: clamp(22px, 2.6vw, 30px);
+      border-top: 1px solid var(--line);
+      padding-top: 6px;
     }
 
-    .rail {
+    .more-tabs {
       display: flex;
-      gap: clamp(10px, 1.1vw, 15px);
+      gap: clamp(16px, 2.2vw, 28px);
       overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 8px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--line) transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
 
-    .rail::-webkit-scrollbar { height: 6px; }
-    .rail::-webkit-scrollbar-track { background: transparent; }
-    .rail::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+    .more-tabs::-webkit-scrollbar { display: none; }
 
-    .rail > .card {
-      flex: 0 0 82%;
-      min-width: 256px;
-      scroll-snap-align: start;
+    .more-tab {
+      flex: none;
+      padding: 10px 0 11px;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      background: none;
+      font: 600 12.5px/1 var(--font);
+      letter-spacing: 0.01em;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .more-tab:hover { color: var(--ink); }
+
+    .more-tab[aria-selected="true"] {
+      color: var(--ink);
+      border-bottom-color: currentColor;
+    }
+
+    .more-panel {
+      --accent: #7b5ad6;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 6px 24px;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+      border-radius: 13px;
+      background: var(--surface);
+    }
+
+    .more-panel[hidden] { display: none; }
+
+    .more-panel .more-label {
+      grid-column: 1 / -1;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.085em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--accent) 72%, var(--ink));
+    }
+
+    .more-panel h4 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .more-panel p {
+      grid-column: 1;
+      margin: 0;
+      max-width: 74ch;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--body);
+    }
+
+    .more-panel .more-meta {
+      grid-column: 2;
+      grid-row: 2 / span 2;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--accent) 78%, var(--ink));
+      white-space: nowrap;
+    }
+
+    .more-panel .more-meta::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    @media (max-width: 720px) {
+      .more-panel { grid-template-columns: minmax(0, 1fr); }
+      .more-panel .more-meta { grid-column: 1; grid-row: auto; margin-top: 4px; }
     }
 
     .card {
@@ -975,12 +1046,10 @@
 
     @media (min-width: 620px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .rail > .card { flex-basis: 60%; }
     }
 
     @media (min-width: 1150px) {
       .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .rail > .card { flex-basis: 36%; }
     }
 
     @media (max-width: 900px) {
@@ -1289,37 +1358,33 @@
 
       </div>
 
-      <div class="rail-head">
-        <span>Más proyectos</span>
-        <span>Desliza</span>
-      </div>
+      <div class="more">
+        <div class="more-tabs" role="tablist" aria-label="Más proyectos">
+          <button class="more-tab" type="button" role="tab" id="tab-trading" aria-controls="proj-trading" aria-selected="true" data-proj="proj-trading">Trading cuantitativo</button>
+          <button class="more-tab" type="button" role="tab" id="tab-arduino" aria-controls="proj-arduino" aria-selected="false" data-proj="proj-arduino">Arduino & telemetría</button>
+          <button class="more-tab" type="button" role="tab" id="tab-soporte" aria-controls="proj-soporte" aria-selected="false" data-proj="proj-soporte">Soporte PC</button>
+        </div>
 
-      <div class="rail">
-
-        <article class="card" style="--accent:#7b5ad6">
-          <span class="card__label">Algoritmos & Mercado</span>
-          <h3 class="card__title">Trading cuantitativo</h3>
-          <p class="card__desc">Backtesting, agentes autónomos y análisis sistemático de datos de mercado con Python. Sin indicadores mágicos: gestión estricta de riesgo.</p>
-          <div class="card__impact"><span class="card__badge"></span> Simulación y análisis</div>
-          <span class="card__cta card__cta--muted">En pruebas</span>
+        <article class="more-panel" id="proj-trading" role="tabpanel" aria-labelledby="tab-trading" style="--accent:#7b5ad6">
+          <span class="more-label">Algoritmos & mercado</span>
+          <h4>Trading cuantitativo</h4>
+          <p>Backtesting, agentes autónomos y análisis sistemático de datos de mercado con Python. Sin indicadores mágicos: gestión estricta de riesgo.</p>
+          <span class="more-meta">En pruebas</span>
         </article>
 
-        <article class="card" style="--accent:#0f7a8a">
-          <span class="card__label">Hardware & sensores</span>
-          <h3 class="card__title">Arduino & telemetría</h3>
-          <p class="card__desc">Control de placas y sensores conectados a Python para automatizar procesos físicos y leer datos en tiempo real.</p>
-          <div class="card__impact"><span class="card__badge"></span> Experimentación</div>
-          <span class="card__cta card__cta--muted">I+D</span>
+        <article class="more-panel" id="proj-arduino" role="tabpanel" aria-labelledby="tab-arduino" style="--accent:#0f7a8a" hidden>
+          <span class="more-label">Hardware & sensores</span>
+          <h4>Arduino & telemetría</h4>
+          <p>Control de placas y sensores conectados a Python para automatizar procesos físicos y leer datos en tiempo real.</p>
+          <span class="more-meta">Experimentación</span>
         </article>
 
-        <a class="card" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20necesito%20mantenimiento%20o%20revisi%C3%B3n%20de%20un%20computador." target="_blank" rel="noopener noreferrer" style="--accent:#5a6b7d">
-          <span class="card__label">Soporte local</span>
-          <h3 class="card__title">Optimización & Soporte PC</h3>
-          <p class="card__desc">Diagnóstico de rendimiento, limpieza profunda y optimización para estaciones de trabajo y equipos personales en Girardot.</p>
-          <div class="card__impact"><span class="card__badge"></span> Presencial en Girardot</div>
-          <span class="card__cta">Pedir cita<svg class="card__icon card__icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51a12.8 12.8 0 0 0-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42Z"/></svg></span>
-        </a>
-
+        <article class="more-panel" id="proj-soporte" role="tabpanel" aria-labelledby="tab-soporte" style="--accent:#5a6b7d" hidden>
+          <span class="more-label">Soporte local</span>
+          <h4>Optimización & Soporte PC</h4>
+          <p>Diagnóstico de rendimiento, limpieza profunda y optimización para estaciones de trabajo y equipos personales en Girardot.</p>
+          <a class="more-meta" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20necesito%20mantenimiento%20o%20revisi%C3%B3n%20de%20un%20computador." target="_blank" rel="noopener noreferrer">Pedir cita</a>
+        </article>
       </div>
     </div>
   </main>
@@ -1530,6 +1595,33 @@
           syncTheme();
         });
       }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.more-tab'));
+      if (!tabs.length) return;
+      var panels = tabs.map(function (t) { return document.getElementById(t.dataset.proj); });
+
+      function select(index) {
+        tabs.forEach(function (tab, i) {
+          var active = i === index;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (panels[i]) panels[i].hidden = !active;
+        });
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { select(i); });
+        tab.addEventListener('keydown', function (event) {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          event.preventDefault();
+          var next = (i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          tabs[next].focus();
+          select(next);
+        });
+      });
     })();
   </script>
 
