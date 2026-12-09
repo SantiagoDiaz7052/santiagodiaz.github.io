@@ -502,110 +502,158 @@
       gap: clamp(10px, 1.1vw, 15px);
     }
 
-    /* Barra de proyectos secundarios: pestañas que despliegan. */
-    .more {
-      margin-top: clamp(22px, 2.6vw, 30px);
-      border-top: 1px solid var(--line);
-      padding-top: 6px;
-    }
-
-    .more-tabs {
-      display: flex;
-      gap: clamp(16px, 2.2vw, 28px);
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .more-tabs::-webkit-scrollbar { display: none; }
-
-    .more-tab {
-      flex: none;
-      padding: 10px 0 11px;
-      border: 0;
-      border-bottom: 1px solid transparent;
-      background: none;
-      font: 600 12.5px/1 var(--font);
-      letter-spacing: 0.01em;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 180ms ease, border-color 180ms ease;
-    }
-
-    .more-tab:hover { color: var(--ink); }
-
-    .more-tab[aria-selected="true"] {
-      color: var(--ink);
-      border-bottom-color: currentColor;
-    }
-
-    .more-panel {
-      --accent: #7b5ad6;
+    /* Barra lateral de proyectos secundarios. */
+    .projects {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      gap: 6px 24px;
-      margin-top: 14px;
-      padding: 16px 18px;
-      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+      grid-template-columns: minmax(0, 1fr) 46px;
+      gap: clamp(10px, 1.1vw, 15px);
+      align-items: stretch;
+      transition: grid-template-columns 0.45s var(--ease-out);
+    }
+
+    .projects > .grid { align-content: start; min-width: 0; }
+
+    .projects.is-open { grid-template-columns: minmax(0, 1fr) 330px; }
+
+    .drawer {
+      display: flex;
+      min-width: 0;
+      border: 1px solid var(--line);
       border-radius: 13px;
       background: var(--surface);
+      overflow: hidden;
     }
 
-    .more-panel[hidden] { display: none; }
+    .projects.is-open .drawer { flex-direction: column; }
 
-    .more-panel .more-label {
-      grid-column: 1 / -1;
+    .drawer-toggle {
+      flex: none;
+      width: 46px;
+      border: 0;
+      padding: 0;
+      background: none;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+
+    .drawer-toggle:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+
+    .drawer-toggle-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
       font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .drawer-close {
+      display: none;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .projects.is-open .drawer-close { display: inline; }
+
+    .projects.is-open .drawer-toggle {
+      width: 100%;
+      height: auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .projects.is-open .drawer-toggle-text {
+      writing-mode: horizontal-tb;
+      transform: none;
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      color: var(--ink);
+    }
+
+    .drawer-panel {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 2px 16px 14px;
+    }
+
+    .projects.is-open .drawer-panel { display: block; }
+
+    .drawer-item {
+      --accent: #7b5ad6;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-item:last-child { border-bottom: 0; }
+
+    .drawer-label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 9.5px;
       font-weight: 600;
       letter-spacing: 0.085em;
       text-transform: uppercase;
       color: color-mix(in srgb, var(--accent) 72%, var(--ink));
     }
 
-    .more-panel h4 {
+    .drawer-item h4 {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.9375rem;
       font-weight: 600;
       letter-spacing: -0.02em;
     }
 
-    .more-panel p {
-      grid-column: 1;
-      margin: 0;
-      max-width: 74ch;
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: var(--body);
-    }
-
-    .more-panel .more-meta {
-      grid-column: 2;
-      grid-row: 2 / span 2;
-      align-self: center;
+    .drawer-meta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      margin-top: 8px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: color-mix(in srgb, var(--accent) 78%, var(--ink));
-      white-space: nowrap;
     }
 
-    .more-panel .more-meta::before {
+    .drawer-meta::before {
       content: "";
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: currentColor;
     }
 
-    @media (max-width: 720px) {
-      .more-panel { grid-template-columns: minmax(0, 1fr); }
-      .more-panel .more-meta { grid-column: 1; grid-row: auto; margin-top: 4px; }
+    @media (max-width: 1024px) {
+      .projects,
+      .projects.is-open { grid-template-columns: minmax(0, 1fr); }
+      .drawer { flex-direction: column; }
+      .drawer-toggle {
+        width: 100%;
+        height: auto;
+        padding: 13px 4px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .drawer-toggle-text {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 10.5px;
+        letter-spacing: 0.09em;
+      }
+      .projects.is-open .drawer-toggle { padding: 13px 14px; }
+      .drawer-panel { padding-inline: 14px; }
     }
 
     .card {
@@ -1322,9 +1370,10 @@
         <span>Diseño, sistemas e investigación</span>
       </div>
 
-      <div class="grid">
+      <div class="projects">
+        <div class="grid">
 
-        <a class="card" href="https://zelic.onrender.com/" target="_blank" rel="noopener noreferrer" style="--accent:#3f5bd9">
+          <a class="card" href="https://zelic.onrender.com/" target="_blank" rel="noopener noreferrer" style="--accent:#3f5bd9">
           <span class="card__label">Inteligencia artificial</span>
           <h3 class="card__title">Zelic</h3>
           <p class="card__desc">Compañera de IA personal, local y multidispositivo con KERNEL operativo y ALMA (identidad, deliberación y memoria selectiva).</p>
@@ -1358,33 +1407,32 @@
 
       </div>
 
-      <div class="more">
-        <div class="more-tabs" role="tablist" aria-label="Más proyectos">
-          <button class="more-tab" type="button" role="tab" id="tab-trading" aria-controls="proj-trading" aria-selected="true" data-proj="proj-trading">Trading cuantitativo</button>
-          <button class="more-tab" type="button" role="tab" id="tab-arduino" aria-controls="proj-arduino" aria-selected="false" data-proj="proj-arduino">Arduino & telemetría</button>
-          <button class="more-tab" type="button" role="tab" id="tab-soporte" aria-controls="proj-soporte" aria-selected="false" data-proj="proj-soporte">Soporte PC</button>
-        </div>
+        <aside class="drawer" id="drawer">
+          <button class="drawer-toggle" type="button" id="drawerToggle" aria-expanded="false" aria-controls="drawerPanel">
+            <span class="drawer-toggle-text">Más proyectos</span>
+            <span class="drawer-close" aria-hidden="true">Cerrar</span>
+          </button>
 
-        <article class="more-panel" id="proj-trading" role="tabpanel" aria-labelledby="tab-trading" style="--accent:#7b5ad6">
-          <span class="more-label">Algoritmos & mercado</span>
-          <h4>Trading cuantitativo</h4>
-          <p>Backtesting, agentes autónomos y análisis sistemático de datos de mercado con Python. Sin indicadores mágicos: gestión estricta de riesgo.</p>
-          <span class="more-meta">En pruebas</span>
-        </article>
+          <div class="drawer-panel" id="drawerPanel">
+            <article class="drawer-item" style="--accent:#7b5ad6">
+              <span class="drawer-label">Algoritmos & mercado</span>
+              <h4>Trading cuantitativo</h4>
+              <span class="drawer-meta">En pruebas</span>
+            </article>
 
-        <article class="more-panel" id="proj-arduino" role="tabpanel" aria-labelledby="tab-arduino" style="--accent:#0f7a8a" hidden>
-          <span class="more-label">Hardware & sensores</span>
-          <h4>Arduino & telemetría</h4>
-          <p>Control de placas y sensores conectados a Python para automatizar procesos físicos y leer datos en tiempo real.</p>
-          <span class="more-meta">Experimentación</span>
-        </article>
+            <article class="drawer-item" style="--accent:#0f7a8a">
+              <span class="drawer-label">Hardware & sensores</span>
+              <h4>Arduino & telemetría</h4>
+              <span class="drawer-meta">Experimentación</span>
+            </article>
 
-        <article class="more-panel" id="proj-soporte" role="tabpanel" aria-labelledby="tab-soporte" style="--accent:#5a6b7d" hidden>
-          <span class="more-label">Soporte local</span>
-          <h4>Optimización & Soporte PC</h4>
-          <p>Diagnóstico de rendimiento, limpieza profunda y optimización para estaciones de trabajo y equipos personales en Girardot.</p>
-          <a class="more-meta" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20necesito%20mantenimiento%20o%20revisi%C3%B3n%20de%20un%20computador." target="_blank" rel="noopener noreferrer">Pedir cita</a>
-        </article>
+            <article class="drawer-item" style="--accent:#5a6b7d">
+              <span class="drawer-label">Soporte local</span>
+              <h4>Optimización & Soporte PC</h4>
+              <a class="drawer-meta" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20necesito%20mantenimiento%20o%20revisi%C3%B3n%20de%20un%20computador." target="_blank" rel="noopener noreferrer">Pedir cita</a>
+            </article>
+          </div>
+        </aside>
       </div>
     </div>
   </main>
@@ -1600,27 +1648,24 @@
 
   <script>
     (function () {
-      var tabs = Array.prototype.slice.call(document.querySelectorAll('.more-tab'));
-      if (!tabs.length) return;
-      var panels = tabs.map(function (t) { return document.getElementById(t.dataset.proj); });
-
-      function select(index) {
-        tabs.forEach(function (tab, i) {
-          var active = i === index;
-          tab.setAttribute('aria-selected', active ? 'true' : 'false');
-          if (panels[i]) panels[i].hidden = !active;
-        });
+      var projects = document.getElementById('drawer');
+      var toggle = document.getElementById('drawerToggle');
+      if (!projects || !toggle) return;
+      projects = projects.closest('.projects');
+      function setOpen(open) {
+        projects.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       }
 
-      tabs.forEach(function (tab, i) {
-        tab.addEventListener('click', function () { select(i); });
-        tab.addEventListener('keydown', function (event) {
-          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-          event.preventDefault();
-          var next = (i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-          tabs[next].focus();
-          select(next);
-        });
+      toggle.addEventListener('click', function () {
+        setOpen(!projects.classList.contains('is-open'));
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && projects.classList.contains('is-open')) {
+          setOpen(false);
+          toggle.focus();
+        }
       });
     })();
   </script>
