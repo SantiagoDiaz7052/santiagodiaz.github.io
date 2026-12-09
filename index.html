@@ -517,9 +517,7 @@
     }
 
     .rail {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(256px, 82%);
+      display: flex;
       gap: clamp(10px, 1.1vw, 15px);
       overflow-x: auto;
       overscroll-behavior-x: contain;
@@ -533,7 +531,11 @@
     .rail::-webkit-scrollbar-track { background: transparent; }
     .rail::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
 
-    .rail > .card { scroll-snap-align: start; }
+    .rail > .card {
+      flex: 0 0 82%;
+      min-width: 256px;
+      scroll-snap-align: start;
+    }
 
     .card {
       --accent: #3f5bd9;
@@ -973,12 +975,12 @@
 
     @media (min-width: 620px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .rail { grid-auto-columns: minmax(300px, 60%); }
+      .rail > .card { flex-basis: 60%; }
     }
 
     @media (min-width: 1150px) {
       .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .rail { grid-auto-columns: minmax(300px, 36%); }
+      .rail > .card { flex-basis: 36%; }
     }
 
     @media (max-width: 900px) {
