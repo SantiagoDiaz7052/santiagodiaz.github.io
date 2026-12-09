@@ -503,6 +503,19 @@
     }
 
     /* Carrusel de proyectos secundarios. */
+    .rail-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin: clamp(30px, 3.4vw, 46px) 0 12px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
     .rail {
       display: grid;
       grid-auto-flow: column;
@@ -960,12 +973,12 @@
 
     @media (min-width: 620px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .rail { grid-auto-columns: minmax(300px, 46%); }
+      .rail { grid-auto-columns: minmax(300px, 60%); }
     }
 
     @media (min-width: 1150px) {
       .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .rail { grid-auto-columns: calc((100% - clamp(10px, 1.1vw, 15px)) / 2); }
+      .rail { grid-auto-columns: minmax(300px, 36%); }
     }
 
     @media (max-width: 900px) {
@@ -1274,9 +1287,9 @@
 
       </div>
 
-      <div class="work__section-title">
-        <h3>Más proyectos</h3>
-        <span>Dos proyectos más</span>
+      <div class="rail-head">
+        <span>Más proyectos</span>
+        <span>Desliza</span>
       </div>
 
       <div class="rail">
@@ -1287,6 +1300,14 @@
           <p class="card__desc">Backtesting, agentes autónomos y análisis sistemático de datos de mercado con Python. Sin indicadores mágicos: gestión estricta de riesgo.</p>
           <div class="card__impact"><span class="card__badge"></span> Simulación y análisis</div>
           <span class="card__cta card__cta--muted">En pruebas</span>
+        </article>
+
+        <article class="card" style="--accent:#0f7a8a">
+          <span class="card__label">Hardware & sensores</span>
+          <h3 class="card__title">Arduino & telemetría</h3>
+          <p class="card__desc">Control de placas y sensores conectados a Python para automatizar procesos físicos y leer datos en tiempo real.</p>
+          <div class="card__impact"><span class="card__badge"></span> Experimentación</div>
+          <span class="card__cta card__cta--muted">I+D</span>
         </article>
 
         <a class="card" href="https://wa.me/573112312155?text=Hola%20Santiago%2C%20necesito%20mantenimiento%20o%20revisi%C3%B3n%20de%20un%20computador." target="_blank" rel="noopener noreferrer" style="--accent:#5a6b7d">
