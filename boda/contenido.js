@@ -1,10 +1,10 @@
 ﻿/* Contenido narrativo.
-   Textos construidos a partir de las transcripciones de Ivon y Hugo.
+   Textos construidos a partir de las transcripciones de Ivonn y Hugo.
    Se respetaron sus palabras: solo se ajustaron puntuación y muletillas,
    y se corrigieron errores evidentes de reconocimiento de voz. */
 
 const CONTENIDO = {
-  pareja: { ella: "Ivon", el: "Hugo" },
+  pareja: { ella: "Ivonn", el: "Hugo" },
 
   capitulos: [
     {
@@ -45,7 +45,7 @@ const CONTENIDO = {
       titulo: "La primera cita",
       fecha: "",
       mama: [
-        "Nuestra primera cita fue en un bar en el barrio Enés, donde yo vivía en ese momento. Fue como alrededor de las ocho de la noche."
+        "Nuestra primera cita fue en un bar en el barrio Ebenezer, en Fusagasugá, donde yo vivía en ese momento. Fue como alrededor de las ocho de la noche."
       ],
       papa: [
         "Y nos pusimos una cita para salir a tomarnos algo."
@@ -123,11 +123,12 @@ const CONTENIDO = {
   hijo: {
     titulo: "Lo que yo vi",
     parrafos: [
-      "Yo no estaba en el restaurante de la tía, ni en el bar del barrio Enés. A esas escenas llegué tarde: me las contaron, y cada uno las cuenta distinto.",
-      "Lo que sí vi fue todo lo demás. Vi una casa que se sostuvo cuando era más fácil irse. Vi a dos personas que se equivocaron y aun así se quedaron. Vi a mi mamá esperando una boda que tardó años, sin dejar de creer en ella. Vi a mi papá trabajando para un día que todavía no llegaba.",
-      "Este sitio existe porque quería escuchar sus versiones juntas. Durante años oí la misma historia contada por uno y luego por el otro, y siempre pensé que era una sola. Ahora sé que son dos, y que las dos son verdad.",
-      "Gracias por enseñarme que el amor no es un recuerdo bonito: es lo que se hace todos los días, incluso los que no se quieren recordar.",
-      "Los quiero. Esto es suyo."
+      "Yo llegué a la vida de mi papá y mi mamá muy temprano. Tal vez no existía la estabilidad emocional y económica, pero desde que estuvimos juntos fuimos soporte para poder salir adelante y encontrar apoyo y motivación en nuestro hogar.",
+      "Recuerdo a mi mamá en el primer departamento donde vivimos. Era feíto. Ella llegaba de la universidad cansada por sostener la beca, y mi papá siempre la apoyó, sobre todo con ese profesor de física.",
+      "Y yo he estado ahí siempre, de pequeño. Pero ahora soy más grande y consciente, y puedo sacar mis propias conclusiones.",
+      "Puedo decir que, a pesar de los problemas, fue una casa que se sostuvo cuando era fácil irse; dos personas que se equivocaron, aprendieron y encontraron la forma de seguir adelante.",
+      "Así que creé un pequeño detalle para ustedes: un sitio que conmemora esta relación y los momentos que nos llevaron hasta acá, al altar y al «sí acepto».",
+      "Les deseo lo mejor, y que de ahora en adelante puedan vivir todos sus días como el día que se conocieron."
     ],
     fotos: [
       { id: "p07", pie: "" },

@@ -1,5 +1,5 @@
 ﻿/* ==========================================================================
-   Ivon & Hugo — Dos perspectivas. Una misma historia.
+   Ivonn & Hugo — Dos perspectivas. Una misma historia.
    Paleta papel/tinta, una serif display + una sans. Sin tarjetas ni sombras.
    ========================================================================== */
 
@@ -535,14 +535,6 @@ em { font-style: italic; }
   font-family: var(--serif);
   font-style: italic;
   font-size: 20px;
-  margin: 0;
-}
-
-.pie__nota {
-  font-size: 11px;
-  line-height: 1.7;
-  color: var(--suave);
-  max-width: 52ch;
   margin: 0;
 }
 
