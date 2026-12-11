@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivon & Hugo — Dos perspectivas. Una misma historia.</title>
+<meta name="description" content="Un Archivo de una vida en común: siete momentos contados por Ivon y por Hugo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grano" aria-hidden="true"></div>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="rama" viewBox="0 0 100 210">
+    <g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M54 206C50 168 47 128 52 92c4-28 11-52 19-80"/>
+      <path d="M52 170c-12-1-23-10-26-23 13-3 23 8 26 23Z"/>
+      <path d="M53 160c12-3 23-13 26-26-13-2-24 9-26 26Z"/>
+      <path d="M51 140c-12-1-23-10-26-23 13-3 23 8 26 23Z"/>
+      <path d="M52 130c12-3 23-13 26-26-13-2-24 9-26 26Z"/>
+      <path d="M52 108c-12-1-23-10-26-23 13-3 23 8 26 23Z"/>
+      <path d="M53 98c12-3 23-13 26-26-13-2-24 9-26 26Z"/>
+      <path d="M54 76c-12-1-23-10-26-23 13-3 23 8 26 23Z"/>
+      <path d="M55 66c12-3 23-13 26-26-13-2-24 9-26 26Z"/>
+      <path d="M63 40c-2-10 0-20 7-28 6 10 2 22-7 28Z"/>
+    </g>
+  </symbol>
+
+  <symbol id="flor" viewBox="0 0 60 60">
+    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+      <path d="M30 29c-4-6-4-14 0-19 4 5 4 13 0 19Z"/>
+      <path d="M30 29c-4-6-4-14 0-19 4 5 4 13 0 19Z" transform="rotate(72 30 30)"/>
+      <path d="M30 29c-4-6-4-14 0-19 4 5 4 13 0 19Z" transform="rotate(144 30 30)"/>
+      <path d="M30 29c-4-6-4-14 0-19 4 5 4 13 0 19Z" transform="rotate(216 30 30)"/>
+      <path d="M30 29c-4-6-4-14 0-19 4 5 4 13 0 19Z" transform="rotate(288 30 30)"/>
+      <circle cx="30" cy="30" r="1.6"/>
+    </g>
+  </symbol>
+
+  <symbol id="esquina" viewBox="0 0 140 140">
+    <g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 132C40 126 66 108 82 80c10-18 18-36 22-58"/>
+      <path d="M42 120c-14 2-26-4-33-15 12-6 25-2 33 15Z"/>
+      <path d="M58 106c-4-14 2-27 14-34 6 13 1 26-14 34Z"/>
+      <path d="M74 86c-13-5-20-17-19-30 14 3 22 15 19 30Z"/>
+      <path d="M88 62c-11-8-15-21-11-33 13 6 18 19 11 33Z"/>
+      <path d="M98 38c-9-9-11-22-5-33 11 8 14 21 5 33Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="portada" id="inicio">
+  <figure class="portada__foto">
+    <img src="img/p01.jpg" alt="Ivon y Hugo abrazados, al comienzo de su historia" fetchpriority="high">
+  </figure>
+  <div class="portada__velo"></div>
+  <div class="marco" aria-hidden="true"></div>
+  <svg class="adorno portada__rama" aria-hidden="true"><use href="#rama"/></svg>
+  <svg class="adorno portada__flor" aria-hidden="true"><use href="#flor"/></svg>
+  <div class="portada__texto">
+    <p class="kicker">Dos perspectivas · Una misma historia</p>
+    <h1><span>Ivon</span> <em>&</em> <span>Hugo</span></h1>
+    <p class="portada__pie">Un archivo de una vida en común</p>
+  </div>
+  <a class="scroll-cue" href="#prologo">(desliza para empezar)</a>
+</header>
+
+<main>
+
+  <section class="prologo" id="prologo">
+    <svg class="adorno prologo__rama" aria-hidden="true"><use href="#rama"/></svg>
+    <svg class="adorno prologo__flor" aria-hidden="true"><use href="#flor"/></svg>
+    <p class="kicker reveal">Prólogo</p>
+    <p class="prologo__texto reveal">La misma historia, contada dos veces. Cada capítulo reúne lo que recuerda mamá y lo que recuerda papá del mismo momento. No hay una versión correcta: hay dos maneras de haber estado ahí.</p>
+    <p class="prologo__nota reveal">Siete preguntas. Dos voces. Las fotografías que quedaron.</p>
+  </section>
+
+  <div id="capitulos"></div>
+
+  <section class="hijo" id="hijo">
+    <svg class="adorno hijo__rama" aria-hidden="true"><use href="#rama"/></svg>
+    <div class="hijo__inner">
+      <p class="kicker kicker--claro reveal">Capítulo final · La perspectiva de su hijo</p>
+      <h2 class="hijo__titulo reveal">Lo que yo vi</h2>
+      <div class="divisor divisor--claro reveal" aria-hidden="true">
+        <span class="divisor__linea"></span>
+        <svg><use href="#flor"/></svg>
+        <span class="divisor__linea"></span>
+      </div>
+      <div class="hijo__carta" id="carta-hijo"></div>
+      <figure class="hijo__video reveal">
+        <video src="video.mp4" controls playsinline preload="metadata"></video>
+        <figcaption>Video familiar</figcaption>
+      </figure>
+      <p class="hijo__firma reveal">Santiago</p>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <p class="pie__linea">Hecho para Ivon y Hugo.</p>
+    <p class="pie__nota">Las voces originales no se reproducen en este sitio: fueron la fuente para escribir estos recuerdos. Cualquier narración con voz sintética es opcional y cuenta con su autorización.</p>
+  </footer>
+
+</main>
+
+<dialog class="lightbox" id="lightbox">
+  <button class="lightbox__cerrar" aria-label="Cerrar">×</button>
+  <img alt="">
+  <p class="lightbox__pie"></p>
+</dialog>
+
+<script src="contenido.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
