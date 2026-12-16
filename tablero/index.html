@@ -376,6 +376,7 @@
     <span class="b-txt">Guardados solo en este dispositivo.</span>
     <span class="sp"></span>
     <button class="btn primary mini" type="button" data-action="publish" id="btnPublish">Publicar</button>
+    <button class="btn ghost mini" type="button" data-action="copy-json">Copiar JSON</button>
     <button class="btn ghost mini" type="button" data-action="discard">Descartar</button>
   </div>
 </div>
@@ -968,6 +969,22 @@ function discardLocal() {
   location.reload();
 }
 
+async function copyState() {
+  const txt = JSON.stringify(S, null, 2);
+  try {
+    await navigator.clipboard.writeText(txt);
+    toast("JSON copiado. Pégalo en el chat.");
+    return;
+  } catch (e) {}
+  const ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (err) {}
+  ta.remove();
+  toast(ok ? "JSON copiado. Pégalo en el chat." : "No se pudo copiar", ok ? "" : "err");
+}
+
 /* ============ Eventos ============ */
 document.addEventListener("click", (e) => {
   const tabBtn = e.target.closest("[data-tab]");
@@ -984,6 +1001,7 @@ document.addEventListener("click", (e) => {
   const act = el.dataset.action;
   if (act === "reload") { location.reload(); return; }
   if (act === "publish") { publish(); return; }
+  if (act === "copy-json") { copyState(); return; }
   if (act === "discard") { discardLocal(); return; }
   if (act === "open-token") { tokenDialog(); return; }
   if (act === "sel-dia") { diaSel = el.dataset.fecha; render(); return; }
