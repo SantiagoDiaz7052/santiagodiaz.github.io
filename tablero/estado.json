@@ -1,0 +1,176 @@
+{
+  "version": 2,
+  "titulo": "Plan 90 días",
+  "subtitulo": "De la fantasía a un número. Un comprador, tres módulos: páginas, BOY y transmisiones.",
+  "actualizado": "2026-12-15",
+  "inicio": "2026-12-11",
+  "revision": "2027-03-11",
+  "meta90": "3 clientes pagando · al menos 1 recurrente · 1.000.000 COP cobrados",
+  "fase": {
+    "nombre": "Fase 1 · Preparar y calentar",
+    "rango": "11 – 31 dic",
+    "cierre": "10 conversaciones y 1 propuesta lista",
+    "nota": "Del 20 dic al 10 ene el B2B en Colombia se congela. En esa ventana se prepara: lista de 10 clubes, oferta escrita, plantilla. No se pelea contra el calendario."
+  },
+  "scoreboard": [
+    { "label": "Propuestas enviadas", "valor": 0, "meta": 2, "periodo": "esta semana", "formato": "num" },
+    { "label": "Clientes cerrados", "valor": 0, "meta": 1, "periodo": "este mes", "formato": "num" },
+    { "label": "COP cobrados", "valor": 0, "meta": 1000000, "periodo": "acumulado", "formato": "cop" }
+  ],
+  "objetivos_semana": [
+    { "id": "os-1", "texto": "Hacer el RUT (jueves 17, 12:45 p.m.)", "hecho": false },
+    { "id": "os-2", "texto": "Reunión con El Guacal confirmada y hecha", "hecho": false },
+    { "id": "os-3", "texto": "Visita a Café Tropical reprogramada", "hecho": false },
+    { "id": "os-4", "texto": "Dos visitas nuevas el sábado 19", "hecho": false },
+    { "id": "os-5", "texto": "Lista de 10 clubes y eventos con contacto directo", "hecho": false }
+  ],
+  "semana": {
+    "titulo": "Semana 15 – 21 dic",
+    "nota": "Foco de la semana: RUT (jueves 17, 12:45 p.m.), visita a Café Tropical (recolocar), reunión con El Guacal y primeras visitas. El bloque profundo es para la Fase 1, no para programar."
+  },
+  "dias": [
+    {
+      "fecha": "2026-12-15",
+      "nombre": "Mar 15",
+      "etiqueta": "Preparar",
+      "tareas": [
+        { "id": "l15-1", "texto": "Armar el tablero y el horario base", "tipo": "admin", "hecho": true },
+        { "id": "l15-2", "texto": "Dejar listos los documentos del RUT: tarjeta de identidad original + copia, FT-IIT-2677 firmado y RUT 001 diligenciado", "tipo": "foco", "hecho": false },
+        { "id": "l15-3", "texto": "Confirmar con tu papá el contacto de El Guacal para la reunión del 18", "tipo": "admin", "hecho": false },
+        { "id": "l15-4", "texto": "Dormir a una hora decente: la cita del RUT es el jueves 17 a las 12:45 p.m.", "tipo": "descanso", "hecho": false }
+      ]
+    },
+    {
+      "fecha": "2026-12-16",
+      "nombre": "Mié 16",
+      "etiqueta": "Preparar RUT",
+      "tareas": [
+        { "id": "l16-1", "texto": "Terminar de diligenciar FT-IIT-2677 y RUT 001 (cita DIAN: jueves 17, 12:45 p.m.)", "tipo": "foco", "hecho": false },
+        { "id": "l16-2", "texto": "Confirmar la reunión de El Guacal para el 18", "tipo": "admin", "hecho": false },
+        { "id": "l16-3", "texto": "Anotar en PIPELINE.md la respuesta de cada contacto", "tipo": "admin", "hecho": false }
+      ]
+    },
+    {
+      "fecha": "2026-12-17",
+      "nombre": "Jue 17",
+      "etiqueta": "RUT + Café Tropical",
+      "tareas": [
+        { "id": "l17-1", "texto": "RUT en DIAN Girardot · 12:45 p.m. (llegar 12:30) · Calle 16 No. 10-51, Barrio Centro · cita 0772026013845 · llevar tarjeta original + copia, FT-IIT-2677 firmado y RUT 001", "tipo": "dura", "hecho": false },
+        { "id": "l17-2", "texto": "Visita Café Tropical: reprogramarla (choca con el RUT) — proponer a la tarde después del RUT u otro día", "tipo": "foco", "hecho": false },
+        { "id": "l17-3", "texto": "Anotar respuesta y siguiente paso en PIPELINE.md", "tipo": "admin", "hecho": false }
+      ]
+    },
+    {
+      "fecha": "2026-12-18",
+      "nombre": "Vie 18",
+      "etiqueta": "Reunión El Guacal",
+      "tareas": [
+        { "id": "l18-1", "texto": "Reunión con El Guacal (si está confirmada) · pedir fotos de pizza y hamburguesa", "tipo": "dura", "hecho": false },
+        { "id": "l18-2", "texto": "Números de la semana (20 min): propuestas enviadas, respuestas, COP", "tipo": "foco", "hecho": false },
+        { "id": "l18-3", "texto": "Definir siguiente acción con fecha para cada prospecto", "tipo": "foco", "hecho": false }
+      ]
+    },
+    {
+      "fecha": "2026-12-19",
+      "nombre": "Sáb 19",
+      "etiqueta": "Más visitas",
+      "tareas": [
+        { "id": "l19-1", "texto": "Visitas a prospectos de la lista (mínimo 2)", "tipo": "dura", "hecho": false },
+        { "id": "l19-2", "texto": "Registrar cada visita en PIPELINE.md con siguiente acción y fecha", "tipo": "admin", "hecho": false }
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "nombre": "Dom 20",
+      "etiqueta": "Revisión",
+      "tareas": [
+        { "id": "l20-1", "texto": "Revisión semanal (20 min): qué avanzó, qué no, qué se mueve", "tipo": "foco", "hecho": false },
+        { "id": "l20-2", "texto": "Descanso real: un día sin culpa rinde más que dos semanas arrastrándose", "tipo": "descanso", "hecho": false }
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "nombre": "Lun 21",
+      "etiqueta": "Cinco objetivos",
+      "tareas": [
+        { "id": "l21-1", "texto": "Elegir 5 objetivos con nombre propio para la semana", "tipo": "foco", "hecho": false },
+        { "id": "l21-2", "texto": "Completar lista de 10 clubes y eventos con contacto directo", "tipo": "foco", "hecho": false },
+        { "id": "l21-3", "texto": "B2B congelado del 20 dic al 10 ene: preparar, no pelear", "tipo": "admin", "hecho": false }
+      ]
+    }
+  ],
+  "clientes": [
+    { "id": "c-guacal", "nombre": "El Guacal", "tipo": "Restaurante", "estado": "reunion", "siguiente": "Confirmar con tu papá la reunión", "fecha": "18 dic", "notas": "Demo con carta real y dos sedes. Precio pensado: $380.000 por las dos sedes, dominio y una ronda de cambios. Pedir fotos de pizza y hamburguesa." },
+    { "id": "c-tropical", "nombre": "Café Tropical", "tipo": "Café", "estado": "visita", "siguiente": "Reprogramar la visita presencial (chocó con el RUT del 17)", "fecha": "", "notas": "Contactado el 9 dic; la demo se envió en el primer mensaje (error: el primer mensaje no lleva link). No construir nada nuevo para la visita." },
+    { "id": "c-tazzina", "nombre": "Tazzina Café", "tipo": "Café", "estado": "por_contactar", "siguiente": "Enviar apertura sin link", "fecha": "", "notas": "Demo publicada, 55 productos reales. Nunca se le escribió." },
+    { "id": "c-oldbarber", "nombre": "Old Barber", "tipo": "Barbería", "estado": "contactado", "siguiente": "Visita al Mall Jumbo (local 1025) con la demo en el celular", "fecha": "", "notas": "Contactado ~9 dic, sin leer." },
+    { "id": "c-lady", "nombre": "Lady Quintero", "tipo": "Prospecto", "estado": "contactado", "siguiente": "Seguimiento 1, una línea", "fecha": "", "notas": "Contactado ~9 dic, sin leer." },
+    { "id": "c-viviana", "nombre": "Viviana Restrepo", "tipo": "Prospecto", "estado": "por_contactar", "siguiente": "No tocar hasta cerrar la semana", "fecha": "", "notas": "" },
+    { "id": "c-cerendra", "nombre": "Café Cerendra", "tipo": "Café", "estado": "por_contactar", "siguiente": "No tocar hasta cerrar la semana", "fecha": "", "notas": "" },
+    { "id": "c-queens", "nombre": "Spa Queens", "tipo": "Spa", "estado": "pausa", "siguiente": "En pausa: 3 meses sin publicar", "fecha": "", "notas": "" }
+  ],
+  "planes": [
+    {
+      "id": "p-rut",
+      "titulo": "RUT persona natural",
+      "nota": "Cita jue 17, 12:45 p.m. · DIAN Girardot, Calle 16 No. 10-51, Barrio Centro (llegar 12:30) · código 0772026013845",
+      "pasos": [
+        { "id": "pr-1", "texto": "Tarjeta de identidad original + copia", "hecho": false },
+        { "id": "pr-2", "texto": "FT-IIT-2677 firmado", "hecho": false },
+        { "id": "pr-3", "texto": "RUT 001 diligenciado", "hecho": false },
+        { "id": "pr-4", "texto": "Llegar 12:30 p.m. y anunciarse al entrar", "hecho": false }
+      ]
+    },
+    {
+      "id": "p-guacal",
+      "titulo": "Reunión El Guacal",
+      "nota": "Precio en la cabeza: $380.000 por las dos sedes, dominio y una ronda de cambios. Llevar el celular con la demo abierta y datos.",
+      "pasos": [
+        { "id": "pg-1", "texto": "Confirmar la reunión del 18 con tu papá", "hecho": false },
+        { "id": "pg-2", "texto": "Pedir fotos de pizza y hamburguesa", "hecho": false },
+        { "id": "pg-3", "texto": "Anotar respuesta y siguiente paso en PIPELINE.md", "hecho": false }
+      ]
+    },
+    {
+      "id": "p-fase1",
+      "titulo": "Fase 1 · 10 conversaciones + 1 propuesta lista",
+      "nota": "Cierre al 31 dic. Del 20 dic al 10 ene el B2B se congela: preparar lista de clubes, oferta y plantilla.",
+      "pasos": [
+        { "id": "pf-1", "texto": "Lista de 10 clubes y eventos con nombre y contacto directo", "hecho": false },
+        { "id": "pf-2", "texto": "Una oferta escrita y un precio", "hecho": false },
+        { "id": "pf-3", "texto": "Una página plantilla", "hecho": false },
+        { "id": "pf-4", "texto": "10 conversaciones", "hecho": false },
+        { "id": "pf-5", "texto": "1 propuesta lista", "hecho": false }
+      ]
+    }
+  ],
+  "inbox": [],
+  "fechas": [
+    { "fecha": "16 dic", "texto": "Preparar documentos del RUT" },
+    { "fecha": "17 dic", "texto": "RUT 12:45 p.m. · DIAN Girardot (llegar 12:30)" },
+    { "fecha": "17 dic", "texto": "Visita Café Tropical · por reprogramar" },
+    { "fecha": "18 dic", "texto": "Reunión · El Guacal (por confirmar)" },
+    { "fecha": "19 dic", "texto": "Más visitas a prospectos" },
+    { "fecha": "20 dic – 10 ene", "texto": "B2B congelado · preparar" },
+    { "fecha": "11 mar", "texto": "Revisión del plan de 90 días" }
+  ],
+  "rutina": [
+    { "hora": "08:00", "nombre": "Arranque", "detalle": "Leer el tablero y elegir el foco del día." },
+    { "hora": "08:15", "nombre": "Bloque profundo", "detalle": "90–120 min a la prioridad #1. Sin WhatsApp." },
+    { "hora": "10:30", "nombre": "Operativo", "detalle": "Mensajes, seguimientos, PIPELINE, admin." },
+    { "hora": "14:00", "nombre": "Calle / visitas", "detalle": "Reuniones, demos, fotos." },
+    { "hora": "17:00", "nombre": "Cierre", "detalle": "Marcar checks y revisar el día (5 min)." }
+  ],
+  "no_hacer": [
+    "Construir demos que nadie pidió.",
+    "Abrir prospectos nuevos sin seguimiento a los actuales.",
+    "Tratar páginas, BOY y transmisiones como negocios separados.",
+    "Medir esfuerzo en vez de cobros.",
+    "Programar Crono o BOY en el bloque profundo mientras la Fase 1 esté abierta.",
+    "Usar la noche en Miami como plan."
+  ],
+  "bitacora": [
+    { "fecha": "2026-12-15", "hecho": "Sistema de seguimiento creado: tablero visual, estado.json, generador y bitácora.", "siguiente": "Ejecutar el 15 y llegar al RUT del 16." },
+    { "fecha": "2026-12-15", "hecho": "Cita del RUT aplazada al jueves 17, 12:45 p.m., DIAN Girardot (llegar 12:30). Código 0772026013845. La visita a Café Tropical del 17 queda por reprogramar.", "siguiente": "Dejar listos los documentos del RUT y confirmar El Guacal para el 18." }
+  ]
+}

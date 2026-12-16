@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07090d">
+<title>Tablero · Plan 90 días</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307090d'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23c8f25a'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #07090d;
+    --panel: #0f131b;
+    --panel-2: #131824;
+    --line: #1e2434;
+    --line-2: #2a3245;
+    --text: #eef1f7;
+    --muted: #8a93a8;
+    --lime: #c8f25a;
+    --lime-soft: rgba(200, 242, 90, .12);
+    --orange: #ff9a5c;
+    --blue: #7fb0ff;
+    --red: #ff6474;
+    --green: #5ee0a0;
+    --radius: 18px;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background:
+      radial-gradient(900px 460px at 88% -8%, rgba(200, 242, 90, .10), transparent 60%),
+      radial-gradient(760px 380px at -6% 8%, rgba(127, 176, 255, .07), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 30px;
+  }
+  button, input, textarea, select { font-family: inherit; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: rgba(255,255,255,.06); padding: 1px 5px; border-radius: 5px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+  .ic { flex: 0 0 auto; display: block; }
+
+  /* ---------- Header ---------- */
+  .top { padding: 26px 0 16px; }
+  .top-in { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+  .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); font-weight: 800; margin: 0 0 9px; }
+  h1 { font-size: clamp(34px, 5.4vw, 54px); line-height: .98; letter-spacing: -.035em; margin: 0 0 10px; font-weight: 800; }
+  .sub { color: var(--muted); max-width: 600px; margin: 0; font-size: 14.5px; }
+  .top-side { display: flex; align-items: center; gap: 14px; }
+  .count { display: flex; align-items: center; gap: 10px; text-align: left; }
+  .count b { font-size: 46px; line-height: .9; font-weight: 800; letter-spacing: -.04em; color: var(--lime); font-variant-numeric: tabular-nums; }
+  .count span { font-size: 11px; color: var(--muted); line-height: 1.25; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--muted); display: grid; place-items: center; cursor: pointer; transition: all .15s ease; }
+  .icon-btn:hover { color: var(--lime); border-color: var(--lime); }
+
+  /* ---------- Tabs ---------- */
+  .tabs { position: sticky; top: 0; z-index: 30; background: rgba(7, 9, 13, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tabs-in { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-top: 6px; padding-bottom: 6px; }
+  .tabs-in::-webkit-scrollbar { display: none; }
+  .tab { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: 13.5px; padding: 10px 14px; border-radius: 12px; cursor: pointer; transition: all .15s ease; white-space: nowrap; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .tab.active .ic { color: var(--lime); }
+
+  /* ---------- Status bar ---------- */
+  .statusbar { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; padding: 14px 0 0; font-size: 12px; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid var(--line); background: var(--panel); color: var(--muted); white-space: nowrap; }
+  .pill.ok { color: var(--green); border-color: rgba(94, 224, 160, .3); background: rgba(94, 224, 160, .08); }
+  .pill.warn { color: var(--orange); border-color: rgba(255, 154, 92, .35); background: rgba(255, 154, 92, .08); }
+  .pill.soft { color: var(--muted); }
+  .statusbar .sp { flex: 1; }
+  .upd { font-variant-numeric: tabular-nums; }
+
+  /* ---------- Banner ---------- */
+  .banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; padding: 10px 14px; background: #1b2333; border: 1px solid rgba(255, 154, 92, .38); border-radius: 14px; font-size: 13px; box-shadow: 0 14px 34px -20px #000; }
+  .banner[hidden] { display: none; }
+  .banner b { font-weight: 800; }
+  .banner .b-txt { color: var(--muted); }
+  .banner .sp { flex: 1; }
+
+  /* ---------- Buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 999px; padding: 9px 15px; font-weight: 800; font-size: 13px; cursor: pointer; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); transition: all .15s ease; white-space: nowrap; }
+  .btn:hover { border-color: var(--line-2); filter: brightness(1.08); }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn.primary { background: var(--lime); color: #0b1000; border-color: var(--lime); }
+  .btn.primary:hover { background: #d6fb72; }
+  .btn.ghost { background: transparent; }
+  .btn.danger { color: var(--red); border-color: rgba(255, 100, 116, .35); background: transparent; }
+  .btn.mini { padding: 6px 12px; font-size: 12px; }
+  .btn.block { width: 100%; }
+
+  /* ---------- Main / views ---------- */
+  main { padding-top: 14px; min-height: 60vh; }
+  .view { animation: fadeUp .22s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  .card { background: linear-gradient(180deg, rgba(19, 24, 36, .92), rgba(15, 19, 27, .94)); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: 0 20px 50px -34px rgba(0, 0, 0, .9); }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .card-head h3 { margin: 0; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+  .hint { color: var(--muted); font-size: 12px; margin: 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 6px 0 12px; flex-wrap: wrap; }
+  .sec-head h2 { margin: 0 0 3px; font-size: 22px; letter-spacing: -.02em; line-height: 1.1; }
+  .empty { color: var(--muted); font-size: 13px; margin: 6px 0 2px; }
+  .grid-2 { display: grid; grid-template-columns: 1.12fr .88fr; gap: 14px; align-items: start; }
+  .col { display: grid; gap: 14px; align-content: start; min-width: 0; }
+
+  /* ---------- Hero (Hoy) ---------- */
+  .hero-card { background: linear-gradient(135deg, rgba(200, 242, 90, .13), rgba(15, 19, 27, .92) 46%, rgba(15, 19, 27, .94)); border: 1px solid rgba(200, 242, 90, .28); border-radius: 22px; padding: 20px; margin-bottom: 14px; }
+  .hero-card .brief { font-size: clamp(20px, 3vw, 29px); font-weight: 800; letter-spacing: -.025em; line-height: 1.16; margin: 8px 0 14px; max-width: 840px; }
+  .hero-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* ---------- Tasks ---------- */
+  .tareas { display: grid; gap: 2px; }
+  .tarea { display: flex; gap: 10px; align-items: flex-start; padding: 9px 8px; margin: 0 -8px; border-radius: 12px; transition: background .15s ease; }
+  .tarea:hover { background: rgba(255, 255, 255, .035); }
+  .t-check { position: relative; display: inline-flex; flex: 0 0 auto; cursor: pointer; margin-top: 1px; }
+  .t-check input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; }
+  .t-check .box { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid #3a4359; background: #0a0d14; display: grid; place-items: center; transition: all .15s ease; }
+  .t-check .box .ic { color: #0b1000; opacity: 0; transform: scale(.5); transition: all .15s ease; }
+  .t-check input:checked + .box { background: var(--lime); border-color: var(--lime); }
+  .t-check input:checked + .box .ic { opacity: 1; transform: scale(1); }
+  .t-check input:focus-visible + .box { outline: 2px solid var(--lime); outline-offset: 2px; }
+  .t-txt { font-size: 14px; line-height: 1.42; min-width: 0; overflow-wrap: anywhere; }
+  .tarea.done .t-txt { color: #6e778c; text-decoration: line-through; text-decoration-color: rgba(138, 147, 168, .55); }
+  .t-btn { flex: 0 0 auto; background: transparent; border: 0; color: #5d667c; padding: 4px; border-radius: 8px; cursor: pointer; display: grid; place-items: center; transition: all .15s ease; }
+  .t-btn:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
+  .t-btn.del:hover { color: var(--red); }
+  .chip { display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border-radius: 5px; margin-right: 6px; vertical-align: 1.5px; }
+  .chip.foco { background: var(--lime-soft); color: var(--lime); }
+  .chip.dura { background: rgba(255, 100, 116, .15); color: var(--red); }
+  .chip.admin { background: rgba(138, 147, 168, .14); color: var(--muted); }
+  .chip.descanso { background: rgba(127, 176, 255, .14); color: var(--blue); }
+
+  /* ---------- Add form ---------- */
+  .add { display: flex; gap: 8px; margin-top: 10px; }
+  .add input { flex: 1; min-width: 0; width: 100%; background: #0a0d14; border: 1px solid var(--line); color: var(--text); border-radius: 12px; padding: 11px 12px; font-size: 15px; outline: none; transition: border-color .15s, box-shadow .15s; }
+  .add input::placeholder { color: #5c6579; }
+  .add input:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(200, 242, 90, .12); }
+  .add button { flex: 0 0 auto; min-height: 42px; border: 1px solid var(--line); background: #161b27; color: var(--text); border-radius: 12px; padding: 0 14px; font-weight: 800; font-size: 14px; cursor: pointer; display: grid; place-items: center; transition: all .15s ease; }
+  .add button:hover { border-color: var(--lime); color: var(--lime); }
+  .add.small input { padding: 8px 10px; font-size: 13.5px; border-radius: 10px; }
+  .add.small button { min-height: 34px; padding: 0 10px; border-radius: 10px; }
+
+  /* ---------- Week ---------- */
+  .dias-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(228px, 1fr)); gap: 12px; }
+  .dia { background: linear-gradient(180deg, rgba(19, 24, 36, .9), rgba(15, 19, 27, .94)); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .dia.hoy { border-color: var(--lime); background: linear-gradient(180deg, rgba(200, 242, 90, .09), rgba(15, 19, 27, .95) 46%); box-shadow: 0 0 0 1px rgba(200, 242, 90, .18), 0 18px 50px -30px rgba(200, 242, 90, .35); }
+  .dia-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .dia .d { font-weight: 800; font-size: 15px; letter-spacing: -.01em; }
+  .dia .et { font-size: 11px; color: var(--muted); text-align: right; }
+  .dia.hoy .et { color: var(--lime); font-weight: 700; }
+  .dia-prog { display: flex; align-items: center; gap: 8px; }
+  .pcount { font-size: 11px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .prog { flex: 1; height: 5px; border-radius: 99px; background: #1c2230; overflow: hidden; }
+  .prog i { display: block; height: 100%; border-radius: 99px; background: var(--lime); transition: width .25s ease; }
+  .solo-movil { display: none; }
+  .diastrip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 12px; scrollbar-width: none; margin: 0 -2px; }
+  .diastrip::-webkit-scrollbar { display: none; }
+  .dchip { flex: 1 0 auto; min-width: 68px; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 14px; padding: 8px 10px; text-align: center; cursor: pointer; transition: all .15s ease; }
+  .dchip b { display: block; font-size: 13px; }
+  .dchip span { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .dchip.sel { border-color: var(--lime); background: rgba(200, 242, 90, .10); }
+  .dchip.sel span { color: var(--lime); font-weight: 700; }
+  .dchip.hoy b::after { content: " •"; color: var(--lime); }
+
+  /* ---------- Quick capture ---------- */
+  .inbox-item { display: flex; gap: 10px; align-items: center; padding: 9px 10px; margin-top: 8px; border: 1px solid var(--line); background: #0b0e15; border-radius: 12px; }
+  .ib-txt { flex: 1; font-size: 13.5px; min-width: 0; overflow-wrap: anywhere; }
+  .ib-act { display: flex; gap: 4px; align-items: center; }
+  .ib-act .btn { padding: 5px 9px; font-size: 11px; }
+
+  /* ---------- Objetivos / fechas / rutina ---------- */
+  .obj-list { display: grid; gap: 2px; }
+  .obj { display: flex; gap: 10px; align-items: flex-start; padding: 8px 8px; margin: 0 -8px; border-radius: 12px; }
+  .obj:hover { background: rgba(255, 255, 255, .035); }
+  .obj .t-txt { font-size: 13.5px; }
+  .obj.done .t-txt, .obj.done .t-txt * { color: #6e778c; text-decoration: line-through; }
+  .fechas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fecha { display: flex; align-items: center; gap: 8px; background: #0b0e15; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px 5px 5px; }
+  .fecha b { background: #1a1f2d; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font-size: 11px; white-space: nowrap; }
+  .fecha span { font-size: 12.5px; color: #c3cadb; }
+  details.rutina-det summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 7px; }
+  details.rutina-det summary::-webkit-details-marker { display: none; }
+  details.rutina-det summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; border: 1px solid var(--line); font-size: 13px; color: var(--lime); }
+  details.rutina-det[open] summary::before { content: "–"; }
+  .rutina { display: grid; gap: 8px; margin-top: 12px; }
+  .bloque { display: flex; gap: 10px; align-items: baseline; padding: 9px 11px; border: 1px solid var(--line); background: #0b0e15; border-radius: 12px; }
+  .bloque .h { color: var(--lime); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 44px; }
+  .bloque .n { font-size: 13px; font-weight: 700; }
+  .bloque .d { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- Clientes ---------- */
+  .stat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .stat-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--panel); font-weight: 600; }
+  .sdot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px; }
+  .clientes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
+  .cliente { background: linear-gradient(180deg, rgba(19, 24, 36, .92), rgba(15, 19, 27, .94)); border: 1px solid var(--line); border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 4px; min-width: 0; transition: border-color .15s ease; }
+  .cliente:hover { border-color: var(--line-2); }
+  .cl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .cl-top h3 { margin: 0; font-size: 17px; letter-spacing: -.015em; line-height: 1.2; }
+  .cl-tipo { color: var(--muted); font-size: 12px; margin-top: 1px; }
+  .badge { font-size: 9.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; white-space: nowrap; flex: 0 0 auto; }
+  .b-reunion { background: var(--lime); color: #0b1000; }
+  .b-visita { background: rgba(255, 154, 92, .16); color: var(--orange); }
+  .b-propuesta { background: rgba(255, 176, 92, .16); color: #ffb05c; }
+  .b-contactado { background: rgba(127, 176, 255, .15); color: var(--blue); }
+  .b-por_contactar { background: rgba(138, 147, 168, .14); color: #b3bbcd; }
+  .b-pausa { background: rgba(138, 147, 168, .09); color: #7a8296; }
+  .b-cerrado { background: rgba(94, 224, 160, .15); color: var(--green); }
+  .b-descartado { background: rgba(255, 100, 116, .14); color: var(--red); }
+  .cl-next { margin-top: 9px; padding: 10px 12px; border-radius: 12px; background: #0b0e15; border: 1px solid var(--line); font-size: 13.5px; line-height: 1.4; }
+  .cl-next small { display: block; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 800; margin-bottom: 3px; }
+  .cl-next b { display: inline-block; color: var(--lime); font-size: 12px; margin-left: 4px; }
+  .cl-notas { color: var(--muted); font-size: 12.5px; margin: 9px 0 0; line-height: 1.48; }
+  .cl-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+  /* ---------- Planes ---------- */
+  .planes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; align-items: start; }
+  .plan-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .plan-head h3 { margin: 0; font-size: 17px; letter-spacing: -.015em; line-height: 1.2; }
+  .plan-nota { color: var(--muted); font-size: 13px; margin: 0 0 12px; line-height: 1.48; }
+  .plan .dia-prog { margin-bottom: 8px; }
+  .pasos { display: grid; gap: 1px; }
+  .paso { display: flex; gap: 10px; align-items: flex-start; padding: 7px 8px; margin: 0 -8px; border-radius: 11px; }
+  .paso:hover { background: rgba(255, 255, 255, .035); }
+  .paso.done .t-txt { color: #6e778c; text-decoration: line-through; }
+
+  /* ---------- Metas ---------- */
+  .metacard { background: linear-gradient(135deg, rgba(200, 242, 90, .11), rgba(15, 19, 27, .93) 48%); border: 1px solid rgba(200, 242, 90, .28); border-radius: 22px; padding: 18px 18px 16px; margin-bottom: 16px; }
+  .metatext { font-size: clamp(21px, 3.2vw, 33px); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; margin: 4px 0 10px; }
+  .scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .score { background: linear-gradient(180deg, rgba(19, 24, 36, .92), rgba(15, 19, 27, .94)); border: 1px solid var(--line); border-radius: 16px; padding: 15px; min-width: 0; }
+  .score .label { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
+  .score .value { font-size: clamp(26px, 3.6vw, 36px); font-weight: 800; letter-spacing: -.03em; margin: 6px 0 1px; font-variant-numeric: tabular-nums; line-height: 1.1; overflow-wrap: anywhere; }
+  .score .of { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: 0; margin-left: 4px; }
+  .score .bar { height: 6px; border-radius: 99px; background: #1c2230; overflow: hidden; margin-top: 10px; }
+  .score .bar i { display: block; height: 100%; border-radius: 99px; background: var(--lime); }
+  .nolist { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+  .nolist li { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; color: #cdd4e4; padding: 6px 8px; margin: 0 -8px; border-radius: 10px; }
+  .nolist li:hover { background: rgba(255, 255, 255, .035); }
+  .nolist li .nx { color: var(--red); font-weight: 800; line-height: 1.35; flex: 0 0 auto; }
+  .nolist li .nlc { flex: 1; min-width: 0; }
+  .bit { display: grid; gap: 10px; max-height: 360px; overflow: auto; padding-right: 2px; }
+  .bit-item { display: flex; gap: 8px; align-items: flex-start; border-left: 2px solid var(--line); padding-left: 11px; }
+  .bit-item .bc { flex: 1; min-width: 0; }
+  .bit-item .f { color: var(--lime); font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+  .bit-item p { margin: 2px 0 0; font-size: 13px; color: #cdd4e4; line-height: 1.45; overflow-wrap: anywhere; }
+  .bit-item p b { color: var(--muted); font-weight: 600; }
+
+  /* ---------- Fatal / loading ---------- */
+  .fatal { margin: 40px auto; max-width: 520px; text-align: center; padding: 26px 20px; }
+  .fatal h2 { margin: 0 0 8px; font-size: 20px; }
+  .fatal p { color: var(--muted); font-size: 14px; margin: 0 0 16px; line-height: 1.5; }
+  .loading { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); padding: 60px 0; font-size: 14px; }
+  .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line-2); border-top-color: var(--lime); animation: sp 0.8s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+
+  /* ---------- Footer ---------- */
+  .appfoot { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); color: #5e677b; font-size: 11.5px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+  /* ---------- Dialog ---------- */
+  dialog { border: 1px solid var(--line-2); background: #0f131b; color: var(--text); border-radius: 20px; padding: 0; width: min(500px, calc(100vw - 26px)); max-height: 88vh; box-shadow: 0 40px 100px -30px #000; }
+  dialog::backdrop { background: rgba(3, 5, 8, .72); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .dlg-form { padding: 18px; display: flex; flex-direction: column; gap: 13px; max-height: 88vh; overflow: auto; }
+  .dlg-form h3 { margin: 0; font-size: 18px; letter-spacing: -.015em; }
+  .dlg-body { display: flex; flex-direction: column; gap: 12px; }
+  .fld { display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .fld input, .fld textarea, .fld select { width: 100%; background: #0a0d14; border: 1px solid var(--line); color: var(--text); border-radius: 12px; padding: 11px 12px; font-size: 15px; outline: none; font-weight: 500; }
+  .fld textarea { resize: vertical; min-height: 76px; }
+  .fld input:focus, .fld textarea:focus, .fld select:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(200, 242, 90, .12); }
+  .dlg-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 2px; }
+  .dlg-actions .sp { flex: 1; }
+  .steps { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; display: grid; gap: 6px; line-height: 1.48; }
+  .steps b { color: var(--text); }
+  .dlg-lead { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+  /* ---------- Toast ---------- */
+  #toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px); background: #e9edf5; color: #0b0e14; font-weight: 800; font-size: 13px; padding: 11px 17px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .22s ease; z-index: 100; max-width: 92vw; text-align: center; box-shadow: 0 18px 40px -16px #000; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #toast.err { background: var(--red); color: #fff; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .scores { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+    .wrap { padding: 0 14px; }
+    .top { padding: 20px 0 12px; }
+    .sub { font-size: 13.5px; }
+    .count b { font-size: 38px; }
+    .icon-btn { width: 36px; height: 36px; }
+    .tabs { position: fixed; top: auto; bottom: 0; left: 0; right: 0; border-top: 1px solid var(--line); border-bottom: 0; padding-bottom: env(safe-area-inset-bottom); background: rgba(9, 11, 16, .94); box-shadow: 0 -14px 34px -22px #000; }
+    .tabs-in { padding: 6px 6px; gap: 2px; overflow: visible; }
+    .tab { flex: 1; flex-direction: column; gap: 3px; padding: 7px 2px 6px; font-size: 10.5px; font-weight: 700; border-radius: 12px; min-width: 0; }
+    .tab .ic { width: 21px; height: 21px; }
+    .solo-desktop { display: none !important; }
+    .solo-movil { display: block; }
+    .banner { position: fixed; left: 10px; right: 10px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 60; margin: 0; }
+    #toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+    .hero-card { padding: 16px; border-radius: 20px; }
+    .card { padding: 14px; }
+    .dia { padding: 13px; }
+    .clientes-grid, .planes-grid { grid-template-columns: 1fr; }
+    .dlg-form { padding: 16px; }
+    .fld input, .fld textarea, .fld select { font-size: 16px; }
+    .add input { font-size: 16px; }
+  }
+  @media (max-width: 380px) {
+    .tab { font-size: 9.5px; }
+    .count b { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <p class="eyebrow" id="faseEyebrow">Tablero personal</p>
+      <h1 id="titulo">Plan 90 días</h1>
+      <p class="sub" id="subtitulo"></p>
+    </div>
+    <div class="top-side">
+      <div class="count" title="Días para la revisión del plan">
+        <b id="count">—</b>
+        <span>días para la<br>revisión</span>
+      </div>
+      <button class="icon-btn" type="button" data-action="open-token" aria-label="Conexión con GitHub" title="Conexión con GitHub">
+        <svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09A1.7 1.7 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09A1.7 1.7 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap tabs-in">
+    <button class="tab" type="button" data-tab="hoy">
+      <svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.3l2.3 2.3 4.7-4.8"/></svg>
+      <span>Hoy</span>
+    </button>
+    <button class="tab" type="button" data-tab="semana">
+      <svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <span>Semana</span>
+    </button>
+    <button class="tab" type="button" data-tab="clientes">
+      <svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Clientes</span>
+    </button>
+    <button class="tab" type="button" data-tab="planes">
+      <svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>
+      <span>Planes</span>
+    </button>
+    <button class="tab" type="button" data-tab="metas">
+      <svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+      <span>Metas</span>
+    </button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="statusbar">
+    <span class="pill soft" id="syncPill">● Cargando</span>
+    <span class="upd" id="upd"></span>
+    <span class="sp"></span>
+    <button class="btn ghost mini" type="button" id="btnConn" data-action="open-token">Conectar GitHub</button>
+  </div>
+  <div class="banner" id="banner" hidden>
+    <span>●</span>
+    <b>Cambios sin publicar</b>
+    <span class="b-txt">Guardados solo en este dispositivo.</span>
+    <span class="sp"></span>
+    <button class="btn primary mini" type="button" data-action="publish" id="btnPublish">Publicar</button>
+    <button class="btn ghost mini" type="button" data-action="discard">Descartar</button>
+  </div>
+</div>
+
+<main class="wrap" id="app">
+  <div class="loading"><span class="spin"></span> Cargando tablero…</div>
+</main>
+
+<footer class="appfoot wrap">
+  <span>Datos: <code>tablero/estado.json</code> en tu repo · edición local y publicación con GitHub.</span>
+  <span>Sin login de terceros. Sin backend.</span>
+</footer>
+
+<dialog id="dlg" aria-label="Diálogo"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ============ Config ============ */
+const CFG = { owner: "SantiagoDiaz7052", repo: "santiagodiaz.github.io", path: "tablero/estado.json", file: "estado.json", branch: "main" };
+const TOKEN_KEY = "org.tablero.token.v1";
+const LOCAL_KEY = "org.tablero.local.v2";
+const TAB_KEY = "org.tablero.tab.v1";
+
+/* ============ State ============ */
+let S = null;
+let dirty = false;
+let currentTab = "hoy";
+let diaSel = null;
+let busy = false;
+
+/* ============ Utils ============ */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const uid = (p = "id") => p + "-" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function hoyISO() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function parseISO(s) { const p = String(s).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function fmtCOP(n) { return new Intl.NumberFormat("es-CO").format(Number(n) || 0); }
+function fechaLarga() {
+  try { return cap(new Date().toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" })); }
+  catch (e) { return cap(new Date().toLocaleDateString()); }
+}
+
+const ICONS = {
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  arr: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+function icon(name, size = 20) {
+  return '<svg class="ic" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
+}
+
+const TIPOS = { normal: "", foco: "foco", dura: "dura", admin: "admin", descanso: "descanso" };
+const ESTADOS = { reunion: "Reunión", visita: "Visita", propuesta: "Propuesta", contactado: "Contactado", por_contactar: "Por contactar", pausa: "En pausa", cerrado: "Cerrado", descartado: "Descartado" };
+const ESTADOS_COLOR = { reunion: "#c8f25a", visita: "#ff9a5c", propuesta: "#ffb05c", contactado: "#7fb0ff", por_contactar: "#b3bbcd", pausa: "#7a8296", cerrado: "#5ee0a0", descartado: "#ff6474" };
+const ESTADOS_ORDEN = ["reunion", "visita", "propuesta", "contactado", "por_contactar", "pausa", "cerrado", "descartado"];
+
+function tipoChip(tipo) {
+  const lbl = TIPOS[tipo];
+  return lbl ? '<span class="chip ' + esc(tipo) + '">' + esc(lbl) + "</span>" : "";
+}
+
+function toast(msg, kind) {
+  const el = $("#toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.className = "show" + (kind === "err" ? " err" : "");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.className = ""; }, kind === "err" ? 4200 : 2400);
+}
+
+/* ============ Persistencia local ============ */
+function readLocal() {
+  try { const raw = localStorage.getItem(LOCAL_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+}
+function saveLocal() {
+  try { localStorage.setItem(LOCAL_KEY, JSON.stringify({ dirty: dirty, state: S, savedAt: Date.now() })); } catch (e) {}
+}
+function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+
+function mutate(fn) {
+  fn();
+  dirty = true;
+  saveLocal();
+  render();
+}
+
+/* ============ Carga ============ */
+async function init() {
+  try {
+    const local = readLocal();
+    const res = await fetch(CFG.file + "?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const remote = await res.json();
+    if (local && local.dirty && local.state) { S = local.state; dirty = true; }
+    else { S = remote; dirty = false; }
+    try {
+      const savedTab = localStorage.getItem(TAB_KEY);
+      if (savedTab && ["hoy", "semana", "clientes", "planes", "metas"].includes(savedTab)) currentTab = savedTab;
+    } catch (e) {}
+    if (!diaSel) initDiaSel();
+    render();
+    if (dirty) toast("Tienes cambios locales sin publicar");
+  } catch (err) {
+    showFatal(err);
+  }
+}
+
+function showFatal(err) {
+  $("#app").innerHTML = '<div class="card fatal"><h2>No se pudo cargar el tablero</h2><p>Revisa tu conexión y recarga. Si estás abriendo el archivo desde tu PC, entra por la URL de GitHub Pages.</p><p><code>' + esc(err && err.message ? err.message : String(err)) + '</code></p><button class="btn primary" type="button" data-action="reload">Reintentar</button></div>';
+  const pill = $("#syncPill"); if (pill) pill.textContent = "● Sin conexión";
+}
+
+function initDiaSel() {
+  if (!S || !Array.isArray(S.dias) || !S.dias.length) { diaSel = null; return; }
+  const hoy = hoyISO();
+  if (S.dias.some((d) => d.fecha === hoy)) diaSel = hoy;
+  else if (!diaSel || !S.dias.some((d) => d.fecha === diaSel)) diaSel = S.dias[0].fecha;
+}
+
+/* ============ Búsquedas ============ */
+const findDia = (fecha) => (S.dias || []).find((d) => d.fecha === fecha);
+const findTarea = (fecha, id) => { const d = findDia(fecha); return d ? d.tareas.find((t) => t.id === id) : null; };
+const findCliente = (id) => (S.clientes || []).find((c) => c.id === id);
+const findPlan = (id) => (S.planes || []).find((p) => p.id === id);
+
+/* ============ Render principal ============ */
+function render() {
+  if (!S) return;
+  const fase = S.fase || {};
+  $("#titulo").textContent = S.titulo || "Plan 90 días";
+  $("#subtitulo").textContent = S.subtitulo || "";
+  const eye = $("#faseEyebrow");
+  if (eye) eye.textContent = fase.nombre ? "Tablero personal · " + fase.nombre : "Tablero personal";
+  const count = $("#count");
+  if (count) {
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const rev = parseISO(S.revision || "2027-03-11");
+    count.textContent = Math.max(0, Math.ceil((rev - hoy) / 86400000));
+  }
+  $$(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === currentTab));
+  const views = { hoy: viewHoy, semana: viewSemana, clientes: viewClientes, planes: viewPlanes, metas: viewMetas };
+  $("#app").innerHTML = (views[currentTab] || viewHoy)();
+  updateSyncUI();
+}
+
+function updateSyncUI() {
+  const token = getToken();
+  const pill = $("#syncPill");
+  if (pill) {
+    pill.className = "pill " + (dirty ? "warn" : token ? "ok" : "soft");
+    pill.textContent = dirty ? "● Cambios sin publicar" : token ? "● Publicado" : "● Solo lectura";
+  }
+  const conn = $("#btnConn");
+  if (conn) conn.textContent = token ? "GitHub conectado" : "Conectar GitHub";
+  const upd = $("#upd");
+  if (upd) upd.textContent = S && S.actualizado ? "Actualizado " + S.actualizado : "";
+  const banner = $("#banner");
+  if (banner) banner.hidden = !dirty;
+  const bp = $("#btnPublish");
+  if (bp) { bp.disabled = busy; bp.textContent = busy ? "Publicando…" : "Publicar"; }
+}
+
+/* ============ Vista: HOY ============ */
+function viewHoy() {
+  const hoy = hoyISO();
+  const dia = findDia(hoy) || null;
+  const pend = dia ? dia.tareas.filter((t) => !t.hecho) : [];
+  const hechas = dia ? dia.tareas.filter((t) => t.hecho).length : 0;
+  const duras = pend.filter((t) => t.tipo === "dura").length;
+  const objFoco = (S.objetivos_semana || []).find((o) => !o.hecho);
+
+  let brief;
+  if (dia) {
+    brief = "Te quedan " + pend.length + " tarea" + (pend.length === 1 ? "" : "s") + " para hoy" + (duras ? " — " + duras + " con fecha dura" : "") + ".";
+    if (objFoco) brief += " Foco de la semana: " + esc(objFoco.texto) + ".";
+  } else {
+    brief = "Hoy no está en el plan semanal cargado. Puedes anotar igual o moverte a <b>Semana</b>.";
+  }
+
+  const tareasHoy = dia
+    ? (dia.tareas.length ? dia.tareas.map((t) => tareaHTML(dia, t, false)).join("") : '<p class="empty">Sin tareas para hoy. Añade una o descansa.</p>')
+    : '<p class="empty">Este día no está en el plan.</p>';
+
+  const formHoy = dia
+    ? '<form class="add" data-form="add-tarea-hoy"><input name="texto" placeholder="Añadir tarea para hoy…" autocomplete="off" required><button type="submit" aria-label="Añadir tarea">' + icon("plus", 17) + "</button></form>"
+    : "";
+
+  const inbox = (S.inbox || []);
+  const inboxHTML = inbox.length
+    ? inbox.map((n) => '<div class="inbox-item"><span class="ib-txt">' + esc(n.texto) + '</span><div class="ib-act">' + (dia ? '<button class="btn ghost" type="button" data-action="inbox-to-today" data-id="' + esc(n.id) + '" title="Pasar a tarea de hoy">' + icon("arr", 13) + ' Hoy</button>' : "") + '<button class="t-btn del" type="button" data-action="inbox-del" data-id="' + esc(n.id) + '" aria-label="Borrar nota">' + icon("x", 14) + "</button></div></div>").join("")
+    : '<p class="empty">Nada en la bandeja. Aquí cae lo que se te cruce.</p>';
+
+  const objetivosHTML = (S.objetivos_semana || []).length
+    ? '<div class="obj-list">' + S.objetivos_semana.map((o) => objHTML(o)).join("") + "</div>"
+    : '<p class="empty">Sin objetivos esta semana. Añádelos en Metas.</p>';
+
+  const fechasHTML = (S.fechas || []).map((f) => '<div class="fecha"><b>' + esc(f.fecha) + "</b><span>" + esc(f.texto) + "</span></div>").join("");
+
+  const rutinaHTML = (S.rutina || []).map((b) => '<div class="bloque"><span class="h">' + esc(b.hora) + '</span><span><span class="n">' + esc(b.nombre) + '</span><br><span class="d">' + esc(b.detalle) + "</span></span></div>").join("");
+
+  return '<section class="view">' +
+    '<div class="hero-card">' +
+      '<p class="eyebrow" style="margin-bottom:6px">' + esc(fechaLarga()) + "</p>" +
+      '<h2 class="brief">' + brief + "</h2>" +
+      '<div class="hero-row">' +
+        (dia ? '<span class="pill ok">' + esc(dia.etiqueta) + "</span>" : "") +
+        (dia ? '<span class="pill">' + hechas + "/" + dia.tareas.length + " hechas</span>" : "") +
+        (S.fase ? '<span class="pill soft">' + esc(S.fase.nombre) + "</span>" : "") +
+      "</div>" +
+    "</div>" +
+    '<div class="grid-2">' +
+      '<div class="col">' +
+        '<section class="card"><div class="card-head"><h3>Plan de hoy</h3><span class="hint">' + (dia ? esc(dia.nombre) : "") + '</span></div><div class="tareas">' + tareasHoy + "</div>" + formHoy + "</section>" +
+        '<section class="card"><div class="card-head"><h3>Captura rápida</h3><span class="hint">Se me cruzó…</span></div><form class="add" data-form="captura"><input name="texto" placeholder="Anota algo: cliente, idea, pendiente…" autocomplete="off" required><button type="submit" aria-label="Anotar">' + icon("plus", 17) + '</button></form><div style="margin-top:10px">' + inboxHTML + "</div></section>" +
+      "</div>" +
+      '<div class="col">' +
+        '<section class="card"><div class="card-head"><h3>En foco esta semana</h3><span class="hint">' + (S.objetivos_semana || []).filter((o) => o.hecho).length + "/" + (S.objetivos_semana || []).length + '</span></div>' + objetivosHTML + "</section>" +
+        '<section class="card"><div class="card-head"><h3>Fechas duras</h3></div><div class="fechas">' + fechasHTML + "</div></section>" +
+        '<section class="card"><div class="card-head"><h3>Rutina base</h3><span class="hint">Se ajusta a tus horas</span></div><details class="rutina-det"><summary>Ver bloques del día</summary><div class="rutina">' + rutinaHTML + "</div></details></section>" +
+      "</div>" +
+    "</div>" +
+  "</section>";
+}
+
+function objHTML(o) {
+  return '<div class="obj ' + (o.hecho ? "done" : "") + '">' +
+    '<label class="t-check"><input type="checkbox" data-check="obj" data-id="' + esc(o.id) + '" ' + (o.hecho ? "checked" : "") + ' aria-label="Objetivo hecho"><span class="box">' + icon("check", 12) + "</span></label>" +
+    '<span class="t-txt">' + esc(o.texto) + "</span>" +
+    '<button class="t-btn del" type="button" data-action="del-objetivo" data-id="' + esc(o.id) + '" aria-label="Borrar objetivo">' + icon("x", 14) + "</button>" +
+  "</div>";
+}
+
+function tareaHTML(d, t, withActions) {
+  const acc = withActions
+    ? '<button class="t-btn" type="button" data-action="edit-tarea" data-dia="' + esc(d.fecha) + '" data-id="' + esc(t.id) + '" aria-label="Editar tarea">' + icon("edit", 15) + "</button>" +
+      '<button class="t-btn del" type="button" data-action="del-tarea" data-dia="' + esc(d.fecha) + '" data-id="' + esc(t.id) + '" aria-label="Borrar tarea">' + icon("x", 15) + "</button>"
+    : "";
+  return '<div class="tarea ' + (t.hecho ? "done" : "") + '">' +
+    '<label class="t-check"><input type="checkbox" data-check="tarea" data-dia="' + esc(d.fecha) + '" data-id="' + esc(t.id) + '" ' + (t.hecho ? "checked" : "") + ' aria-label="Tarea hecha"><span class="box">' + icon("check", 12) + "</span></label>" +
+    '<span class="t-txt">' + tipoChip(t.tipo) + esc(t.texto) + "</span>" +
+    acc + "</div>";
+}
+
+/* ============ Vista: SEMANA ============ */
+function semanaDiaBody(d, withActions) {
+  const total = d.tareas.length;
+  const hechas = d.tareas.filter((t) => t.hecho).length;
+  const pct = total ? Math.round((hechas / total) * 100) : 0;
+  const tareas = total
+    ? d.tareas.map((t) => tareaHTML(d, t, withActions)).join("")
+    : '<p class="empty">Sin tareas. Añade una.</p>';
+  return '<div class="dia-prog"><span class="pcount">' + hechas + "/" + total + ' hechas</span><div class="prog"><i style="width:' + pct + '%"></i></div></div>' +
+    '<div class="tareas">' + tareas + "</div>" +
+    '<form class="add small" data-form="add-tarea" data-dia="' + esc(d.fecha) + '"><input name="texto" placeholder="Añadir tarea…" autocomplete="off" required><button type="submit" aria-label="Añadir tarea">' + icon("plus", 16) + "</button></form>";
+}
+
+function viewSemana() {
+  const dias = S.dias || [];
+  if (!dias.length) return '<section class="view"><div class="card"><p class="empty">No hay días cargados en el plan semanal.</p></div></section>';
+  const hoy = hoyISO();
+  if (!diaSel || !dias.some((d) => d.fecha === diaSel)) diaSel = dias.some((d) => d.fecha === hoy) ? hoy : dias[0].fecha;
+
+  const grid = dias.map((d) => {
+    const esHoy = d.fecha === hoy;
+    return '<article class="dia ' + (esHoy ? "hoy" : "") + '">' +
+      '<div class="dia-top"><span class="d">' + esc(d.nombre) + '</span><span class="et">' + esc(d.etiqueta) + "</span></div>" +
+      semanaDiaBody(d, true) +
+    "</article>";
+  }).join("");
+
+  const strip = dias.map((d) => {
+    const hechas = d.tareas.filter((t) => t.hecho).length;
+    return '<button class="dchip ' + (d.fecha === diaSel ? "sel " : "") + (d.fecha === hoy ? "hoy" : "") + '" type="button" data-action="sel-dia" data-fecha="' + esc(d.fecha) + '"><b>' + esc(d.nombre) + "</b><span>" + hechas + "/" + d.tareas.length + "</span></button>";
+  }).join("");
+
+  const sel = findDia(diaSel) || dias[0];
+  const detalle = '<div class="dia-top" style="margin-bottom:8px"><span class="d">' + esc(sel.nombre) + " · " + esc(sel.etiqueta) + '</span><span class="et">' + (sel.fecha === hoy ? "Hoy" : esc(sel.fecha)) + "</span></div>" + semanaDiaBody(sel, true);
+
+  return '<section class="view">' +
+    '<div class="card-head" style="margin-bottom:12px"><h3 id="semanaTitulo">' + esc((S.semana && S.semana.titulo) || "Semana") + '</h3><span class="hint" style="text-align:right;max-width:520px">' + esc((S.semana && S.semana.nota) || "") + "</span></div>" +
+    '<div class="solo-desktop"><div class="dias-grid">' + grid + "</div></div>" +
+    '<div class="solo-movil"><div class="diastrip">' + strip + '</div><div class="card">' + detalle + "</div></div>" +
+  "</section>";
+}
+
+/* ============ Vista: CLIENTES ============ */
+function viewClientes() {
+  const arr = (S.clientes || []).slice().sort((a, b) => ESTADOS_ORDEN.indexOf(a.estado) - ESTADOS_ORDEN.indexOf(b.estado));
+  const counts = {};
+  arr.forEach((c) => { counts[c.estado] = (counts[c.estado] || 0) + 1; });
+  const stats = ESTADOS_ORDEN.filter((k) => counts[k]).map((k) => '<span class="stat-chip"><i class="sdot" style="background:' + ESTADOS_COLOR[k] + '"></i>' + esc(ESTADOS[k]) + " · " + counts[k] + "</span>").join("");
+
+  const cards = arr.length ? arr.map((c) =>
+    '<article class="cliente">' +
+      '<div class="cl-top"><div><h3>' + esc(c.nombre) + '</h3>' + (c.tipo ? '<div class="cl-tipo">' + esc(c.tipo) + "</div>" : "") + '</div><span class="badge b-' + esc(c.estado) + '">' + esc(ESTADOS[c.estado] || c.estado) + "</span></div>" +
+      (c.siguiente ? '<div class="cl-next"><small>Siguiente acción</small>' + esc(c.siguiente) + (c.fecha ? "<b>· " + esc(c.fecha) + "</b>" : "") + "</div>" : "") +
+      (c.notas ? '<p class="cl-notas">' + esc(c.notas) + "</p>" : "") +
+      '<div class="cl-foot"><button class="btn ghost mini" type="button" data-action="edit-cliente" data-id="' + esc(c.id) + '">' + icon("edit", 14) + " Editar</button></div>" +
+    "</article>"
+  ).join("") : '<div class="card"><p class="empty">Sin clientes. Añade el primero.</p></div>';
+
+  return '<section class="view">' +
+    '<div class="sec-head"><div><h2>Próximos clientes</h2><p class="hint">Un prospecto sin siguiente acción y fecha no existe.</p></div><button class="btn primary" type="button" data-action="new-cliente">' + icon("plus", 16) + " Nuevo cliente</button></div>" +
+    (stats ? '<div class="stat-chips">' + stats + "</div>" : "") +
+    '<div class="clientes-grid">' + cards + "</div>" +
+  "</section>";
+}
+
+/* ============ Vista: PLANES ============ */
+function viewPlanes() {
+  const planes = S.planes || [];
+  const cards = planes.length ? planes.map((p) => {
+    const pasos = p.pasos || [];
+    const hechos = pasos.filter((x) => x.hecho).length;
+    const pct = pasos.length ? Math.round((hechos / pasos.length) * 100) : 0;
+    const pasosHTML = pasos.length ? pasos.map((paso) =>
+      '<div class="paso ' + (paso.hecho ? "done" : "") + '">' +
+        '<label class="t-check"><input type="checkbox" data-check="paso" data-plan="' + esc(p.id) + '" data-id="' + esc(paso.id) + '" ' + (paso.hecho ? "checked" : "") + ' aria-label="Paso hecho"><span class="box">' + icon("check", 12) + "</span></label>" +
+        '<span class="t-txt">' + esc(paso.texto) + "</span>" +
+        '<button class="t-btn del" type="button" data-action="del-paso" data-plan="' + esc(p.id) + '" data-id="' + esc(paso.id) + '" aria-label="Borrar paso">' + icon("x", 14) + "</button>" +
+      "</div>"
+    ).join("") : '<p class="empty">Sin pasos todavía.</p>';
+    return '<article class="plan card">' +
+      '<div class="plan-head"><h3>' + esc(p.titulo) + '</h3><button class="t-btn" type="button" data-action="edit-plan" data-id="' + esc(p.id) + '" aria-label="Editar plan">' + icon("edit", 16) + "</button></div>" +
+      (p.nota ? '<p class="plan-nota">' + esc(p.nota) + "</p>" : "") +
+      '<div class="dia-prog"><span class="pcount">' + hechos + "/" + pasos.length + ' pasos</span><div class="prog"><i style="width:' + pct + '%"></i></div></div>' +
+      '<div class="pasos">' + pasosHTML + "</div>" +
+      '<form class="add small" data-form="add-paso" data-plan="' + esc(p.id) + '"><input name="texto" placeholder="Nuevo paso…" autocomplete="off" required><button type="submit" aria-label="Añadir paso">' + icon("plus", 16) + "</button></form>" +
+    "</article>";
+  }).join("") : '<div class="card"><p class="empty">Sin planes. Crea el primero.</p></div>';
+
+  return '<section class="view">' +
+    '<div class="sec-head"><div><h2>Planes de acción</h2><p class="hint">Pasos concretos. Si un paso no se puede marcar, no es un paso.</p></div><button class="btn primary" type="button" data-action="new-plan">' + icon("plus", 16) + " Nuevo plan</button></div>" +
+    '<div class="planes-grid">' + cards + "</div>" +
+  "</section>";
+}
+
+/* ============ Vista: METAS ============ */
+function viewMetas() {
+  const fase = S.fase || {};
+  const scores = (S.scoreboard || []).map((s) => {
+    const v = s.formato === "cop" ? fmtCOP(s.valor) : s.valor;
+    const m = s.formato === "cop" ? fmtCOP(s.meta) + " COP" : s.meta;
+    const pct = s.meta ? Math.min(100, Math.round((Number(s.valor) / Number(s.meta)) * 100)) : 0;
+    return '<div class="score"><div class="label">' + esc(s.label) + '</div><div class="value">' + esc(v) + '<span class="of">/ ' + esc(m) + '</span></div><div class="hint">' + esc(s.periodo || "") + '</div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+  }).join("");
+
+  const objetivos = (S.objetivos_semana || []).map((o) => objHTML(o)).join("") || '<p class="empty">Sin objetivos. Añade uno abajo.</p>';
+  const noHacer = (S.no_hacer || []).map((x, i) => '<li><span class="nx">×</span><span class="nlc">' + esc(x) + '</span><button class="t-btn del" type="button" data-action="del-nohacer" data-idx="' + i + '" aria-label="Borrar regla">' + icon("x", 14) + "</button></li>").join("");
+  const bit = (S.bitacora || []).slice().reverse().map((b, i) => {
+    const idx = (S.bitacora || []).length - 1 - i;
+    return '<div class="bit-item"><div class="bc"><span class="f">' + esc(b.fecha) + "</span><p>" + esc(b.hecho) + (b.siguiente ? " <b>· Siguiente: " + esc(b.siguiente) + "</b>" : "") + '</p></div><button class="t-btn del" type="button" data-action="del-bitacora" data-idx="' + idx + '" aria-label="Borrar entrada">' + icon("x", 14) + "</button></div>";
+  }).join("") || '<p class="empty">Sin entradas.</p>';
+
+  return '<section class="view">' +
+    '<div class="metacard">' +
+      '<div class="card-head" style="margin-bottom:2px"><h3>Meta de 90 días</h3><button class="t-btn" type="button" data-action="edit-meta90" aria-label="Editar meta">' + icon("edit", 16) + "</button></div>" +
+      '<p class="metatext">' + esc(S.meta90 || "") + "</p>" +
+      (fase.nombre ? '<div class="hero-row"><span class="pill ok">' + esc(fase.nombre) + ' · ' + esc(fase.rango || "") + '</span><span class="pill">Cierre: ' + esc(fase.cierre || "") + "</span></div>" : "") +
+    "</div>" +
+    '<div class="sec-head"><div><h2>Scoreboard</h2><p class="hint">Solo tres números. Lo demás es ruido.</p></div><button class="btn mini" type="button" data-action="edit-score">Editar números</button></div>' +
+    '<div class="scores">' + scores + "</div>" +
+    '<div class="grid-2">' +
+      '<div class="col">' +
+        '<section class="card"><div class="card-head"><h3>Objetivos de la semana</h3><span class="hint">' + (S.objetivos_semana || []).filter((o) => o.hecho).length + "/" + (S.objetivos_semana || []).length + '</span></div><div class="obj-list">' + objetivos + '</div><form class="add" data-form="add-objetivo"><input name="texto" placeholder="Nuevo objetivo de la semana…" autocomplete="off" required><button type="submit" aria-label="Añadir objetivo">' + icon("plus", 17) + "</button></form></section>" +
+        '<section class="card"><div class="card-head"><h3>No hacer</h3><span class="hint">Reglas del plan</span></div><ul class="nolist">' + noHacer + '</ul><form class="add" data-form="add-nohacer"><input name="texto" placeholder="Añadir regla…" autocomplete="off" required><button type="submit" aria-label="Añadir regla">' + icon("plus", 17) + "</button></form></section>" +
+      "</div>" +
+      '<div class="col">' +
+        '<section class="card"><div class="card-head"><h3>Bitácora</h3><span class="hint">Lo que pasó, para no engañarse</span></div><div class="bit">' + bit + '</div><form class="add" data-form="add-bitacora"><input name="texto" placeholder="¿Qué pasó hoy?" autocomplete="off" required><button type="submit" aria-label="Añadir a bitácora">' + icon("plus", 17) + "</button></form></section>" +
+      "</div>" +
+    "</div>" +
+  "</section>";
+}
+
+/* ============ Diálogos ============ */
+function openDialog(opt) {
+  const dlg = $("#dlg");
+  dlg.innerHTML = '<form class="dlg-form" novalidate>' +
+    "<h3>" + esc(opt.title || "") + "</h3>" +
+    '<div class="dlg-body">' + (opt.html || "") + "</div>" +
+    '<div class="dlg-actions">' +
+      '<span class="sp"></span>' +
+      '<button class="btn ghost" type="button" data-dlg="cancel">Cancelar</button>' +
+      (opt.submitLabel !== false ? '<button class="btn primary" type="submit">' + esc(opt.submitLabel || "Guardar") + "</button>" : "") +
+    "</div>" +
+  "</form>";
+  const form = $("form", dlg);
+  const actions = $(".dlg-actions", dlg);
+  $('[data-dlg="cancel"]', dlg).addEventListener("click", () => dlg.close());
+  if (typeof opt.onDelete === "function") {
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "btn ghost danger"; del.textContent = "Eliminar";
+    del.addEventListener("click", () => {
+      if (confirm("¿Eliminar? Esta acción no se puede deshacer.")) { opt.onDelete(); dlg.close(); }
+    });
+    actions.insertBefore(del, actions.firstChild);
+  }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const r = opt.onSubmit ? opt.onSubmit(new FormData(form), form) : undefined;
+    if (r === false) return;
+    dlg.close();
+  });
+  if (typeof opt.afterOpen === "function") opt.afterOpen(dlg);
+  dlg.showModal();
+}
+
+const fldInput = (name, label, value, ph) => '<label class="fld"><span>' + esc(label) + '</span><input name="' + esc(name) + '" value="' + esc(value || "") + '" placeholder="' + esc(ph || "") + '" autocomplete="off"></label>';
+const fldArea = (name, label, value, rows) => '<label class="fld"><span>' + esc(label) + '</span><textarea name="' + esc(name) + '" rows="' + (rows || 3) + '">' + esc(value || "") + "</textarea></label>";
+const fldSelect = (name, label, value, opts) => '<label class="fld"><span>' + esc(label) + '</span><select name="' + esc(name) + '">' + Object.keys(opts).map((k) => '<option value="' + esc(k) + '" ' + (k === value ? "selected" : "") + ">" + esc(opts[k]) + "</option>").join("") + "</select></label>";
+
+function editTareaDialog(dia, id) {
+  const t = findTarea(dia, id);
+  if (!t) return;
+  openDialog({
+    title: "Editar tarea",
+    html: fldInput("texto", "Tarea", t.texto) + fldSelect("tipo", "Tipo", t.tipo || "normal", { normal: "Normal", foco: "Foco", dura: "Fecha dura", admin: "Admin", descanso: "Descanso" }),
+    submitLabel: "Guardar",
+    onSubmit: (fd) => {
+      const tx = String(fd.get("texto") || "").trim();
+      if (!tx) return false;
+      mutate(() => { t.texto = tx; t.tipo = String(fd.get("tipo") || "normal"); });
+    },
+    onDelete: () => mutate(() => { const d = findDia(dia); if (d) d.tareas = d.tareas.filter((x) => x.id !== id); })
+  });
+}
+
+function clienteDialog(id) {
+  const editing = !!id;
+  const c = editing ? findCliente(id) : null;
+  if (editing && !c) return;
+  const cur = c || { nombre: "", tipo: "", estado: "por_contactar", siguiente: "", fecha: "", notas: "" };
+  openDialog({
+    title: editing ? "Editar cliente" : "Nuevo cliente",
+    html: fldInput("nombre", "Nombre", cur.nombre, "Ej.: El Guacal") +
+      fldInput("tipo", "Tipo de negocio", cur.tipo, "Restaurante, club, café…") +
+      fldSelect("estado", "Estado", cur.estado, ESTADOS) +
+      fldInput("siguiente", "Siguiente acción", cur.siguiente, "La próxima cosa concreta") +
+      fldInput("fecha", "Fecha", cur.fecha, "Ej.: 18 dic") +
+      fldArea("notas", "Notas", cur.notas),
+    submitLabel: editing ? "Guardar" : "Añadir cliente",
+    onSubmit: (fd) => {
+      const nombre = String(fd.get("nombre") || "").trim();
+      if (!nombre) return false;
+      const data = { nombre: nombre, tipo: String(fd.get("tipo") || "").trim(), estado: String(fd.get("estado") || "por_contactar"), siguiente: String(fd.get("siguiente") || "").trim(), fecha: String(fd.get("fecha") || "").trim(), notas: String(fd.get("notas") || "").trim() };
+      mutate(() => { if (editing) Object.assign(c, data); else S.clientes.push(Object.assign({ id: uid("c") }, data)); });
+    },
+    onDelete: editing ? () => mutate(() => { S.clientes = S.clientes.filter((x) => x.id !== c.id); }) : null
+  });
+}
+
+function planDialog(id) {
+  const editing = !!id;
+  const p = editing ? findPlan(id) : null;
+  if (editing && !p) return;
+  const cur = p || { titulo: "", nota: "" };
+  openDialog({
+    title: editing ? "Editar plan" : "Nuevo plan de acción",
+    html: fldInput("titulo", "Título", cur.titulo, "Ej.: Consecución cliente #1") + fldArea("nota", "Nota (opcional)", cur.nota),
+    submitLabel: editing ? "Guardar" : "Crear plan",
+    onSubmit: (fd) => {
+      const titulo = String(fd.get("titulo") || "").trim();
+      if (!titulo) return false;
+      const nota = String(fd.get("nota") || "").trim();
+      mutate(() => {
+        if (editing) { p.titulo = titulo; p.nota = nota; }
+        else S.planes.push({ id: uid("p"), titulo: titulo, nota: nota, pasos: [] });
+      });
+    },
+    onDelete: editing ? () => mutate(() => { S.planes = S.planes.filter((x) => x.id !== p.id); }) : null
+  });
+}
+
+function meta90Dialog() {
+  openDialog({
+    title: "Meta de 90 días",
+    html: fldArea("texto", "La meta, en una línea", S.meta90 || "", 3),
+    onSubmit: (fd) => {
+      const tx = String(fd.get("texto") || "").trim();
+      if (!tx) return false;
+      mutate(() => { S.meta90 = tx; });
+    }
+  });
+}
+
+function scoreDialog() {
+  const sc = S.scoreboard || [];
+  const fields = sc.map((s, i) => '<label class="fld"><span>' + esc(s.label) + ' · valor</span><input type="number" name="v' + i + '" min="0" step="1" inputmode="numeric" value="' + esc(s.valor) + '"></label>').join("");
+  openDialog({
+    title: "Scoreboard",
+    html: fields,
+    onSubmit: (fd) => {
+      mutate(() => {
+        sc.forEach((s, i) => { const v = Math.max(0, Math.floor(Number(fd.get("v" + i)) || 0)); s.valor = v; });
+      });
+    }
+  });
+}
+
+function tokenDialog(afterSave) {
+  const token = getToken();
+  const html =
+    '<p class="dlg-lead">Sin conectar, tus cambios se guardan solo en este dispositivo. Conecta un token de GitHub para publicar <code>tablero/estado.json</code> en tu repo y verlos en cualquier lado.</p>' +
+    '<ol class="steps">' +
+      '<li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>' +
+      '<li>Repository access: <b>Only select repositories</b> → <code>santiagodiaz.github.io</code>.</li>' +
+      '<li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>' +
+      '<li>Genera, copia el token y pégalo aquí. Queda guardado solo en este dispositivo.</li>' +
+    "</ol>" +
+    '<label class="fld"><span>Token ' + (token ? "(ya hay uno guardado; pega otro para reemplazarlo)" : "") + '</span><input name="token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></label>';
+  openDialog({
+    title: "Conexión con GitHub",
+    html: html,
+    submitLabel: "Guardar y conectar",
+    onSubmit: (fd) => {
+      const t = String(fd.get("token") || "").trim();
+      if (!t) { toast("Pega el token primero", "err"); return false; }
+      try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {}
+      toast("GitHub conectado ✓");
+      updateSyncUI();
+      if (typeof afterSave === "function") afterSave();
+    },
+    afterOpen: (dlgEl) => {
+      if (token) {
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "btn ghost danger"; btn.textContent = "Desconectar";
+        btn.addEventListener("click", () => {
+          try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+          dlgEl.close(); toast("Token eliminado de este dispositivo"); updateSyncUI();
+        });
+        const act = $(".dlg-actions", dlgEl);
+        if (act) act.insertBefore(btn, act.firstChild);
+      }
+    }
+  });
+}
+
+/* ============ Publicar en GitHub ============ */
+function b64utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+async function publish() {
+  if (busy) return;
+  const token = getToken();
+  if (!token) { tokenDialog(publish); return; }
+  busy = true; updateSyncUI();
+  try {
+    const api = "https://api.github.com/repos/" + CFG.owner + "/" + CFG.repo + "/contents/" + CFG.path;
+    const headers = { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+    const g = await fetch(api + "?ref=" + encodeURIComponent(CFG.branch) + "&t=" + Date.now(), { headers: headers, cache: "no-store" });
+    if (g.status === 401) throw new Error("Token inválido o vencido. Vuelve a conectarlo.");
+    if (g.status === 403) throw new Error("El token no tiene permiso sobre este repo (Contents: Read and write).");
+    if (!g.ok) throw new Error("No se pudo leer el archivo en GitHub (" + g.status + ").");
+    const meta = await g.json();
+    const body = {
+      message: "Tablero: actualizar desde " + (window.innerWidth < 760 ? "móvil" : "web"),
+      content: b64utf8(JSON.stringify(S, null, 2) + "\n"),
+      sha: meta.sha,
+      branch: CFG.branch
+    };
+    const p = await fetch(api, { method: "PUT", headers: Object.assign({}, headers, { "Content-Type": "application/json" }), body: JSON.stringify(body) });
+    if (p.status === 409 || p.status === 422) throw new Error("El archivo cambió en GitHub mientras editabas. Recarga el tablero y repite tus cambios.");
+    if (!p.ok) throw new Error("GitHub rechazó el guardado (" + p.status + "). Revisa el token.");
+    dirty = false; saveLocal();
+    busy = false; updateSyncUI();
+    toast("Publicado en GitHub ✓");
+  } catch (err) {
+    busy = false; updateSyncUI();
+    toast(err && err.message ? err.message : "No se pudo publicar", "err");
+  }
+}
+
+function discardLocal() {
+  if (!confirm("¿Descartar los cambios locales y recargar los datos publicados?")) return;
+  try { localStorage.removeItem(LOCAL_KEY); } catch (e) {}
+  location.reload();
+}
+
+/* ============ Eventos ============ */
+document.addEventListener("click", (e) => {
+  const tabBtn = e.target.closest("[data-tab]");
+  if (tabBtn) {
+    currentTab = tabBtn.dataset.tab;
+    try { localStorage.setItem(TAB_KEY, currentTab); } catch (err) {}
+    if (currentTab === "semana") initDiaSel();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const act = el.dataset.action;
+  if (act === "reload") { location.reload(); return; }
+  if (act === "publish") { publish(); return; }
+  if (act === "discard") { discardLocal(); return; }
+  if (act === "open-token") { tokenDialog(); return; }
+  if (act === "sel-dia") { diaSel = el.dataset.fecha; render(); return; }
+  if (act === "edit-tarea") { editTareaDialog(el.dataset.dia, el.dataset.id); return; }
+  if (act === "del-tarea") {
+    const d = findDia(el.dataset.dia);
+    if (d) mutate(() => { d.tareas = d.tareas.filter((t) => t.id !== el.dataset.id); });
+    return;
+  }
+  if (act === "new-cliente") { clienteDialog(null); return; }
+  if (act === "edit-cliente") { clienteDialog(el.dataset.id); return; }
+  if (act === "new-plan") { planDialog(null); return; }
+  if (act === "edit-plan") { planDialog(el.dataset.id); return; }
+  if (act === "del-paso") {
+    const p = findPlan(el.dataset.plan);
+    if (p) mutate(() => { p.pasos = p.pasos.filter((x) => x.id !== el.dataset.id); });
+    return;
+  }
+  if (act === "del-objetivo") { mutate(() => { S.objetivos_semana = (S.objetivos_semana || []).filter((o) => o.id !== el.dataset.id); }); return; }
+  if (act === "del-nohacer") { const idx = Number(el.dataset.idx); mutate(() => { (S.no_hacer || []).splice(idx, 1); }); return; }
+  if (act === "del-bitacora") { const idx = Number(el.dataset.idx); mutate(() => { (S.bitacora || []).splice(idx, 1); }); return; }
+  if (act === "inbox-del") { mutate(() => { S.inbox = (S.inbox || []).filter((n) => n.id !== el.dataset.id); }); return; }
+  if (act === "inbox-to-today") {
+    const n = (S.inbox || []).find((x) => x.id === el.dataset.id);
+    const dia = findDia(hoyISO());
+    if (!n) return;
+    if (!dia) { toast("Hoy no está en el plan semanal", "err"); return; }
+    mutate(() => {
+      dia.tareas.push({ id: uid("t"), texto: n.texto, tipo: "normal", hecho: false });
+      S.inbox = S.inbox.filter((x) => x.id !== n.id);
+    });
+    toast("Pasada al plan de hoy");
+    return;
+  }
+  if (act === "edit-meta90") { meta90Dialog(); return; }
+  if (act === "edit-score") { scoreDialog(); return; }
+});
+
+document.addEventListener("change", (e) => {
+  const cb = e.target;
+  if (!(cb instanceof HTMLInputElement) || cb.type !== "checkbox") return;
+  const kind = cb.dataset.check;
+  if (kind === "tarea") {
+    const t = findTarea(cb.dataset.dia, cb.dataset.id);
+    if (t) mutate(() => { t.hecho = cb.checked; });
+  } else if (kind === "obj") {
+    const o = (S.objetivos_semana || []).find((x) => x.id === cb.dataset.id);
+    if (o) mutate(() => { o.hecho = cb.checked; });
+  } else if (kind === "paso") {
+    const p = findPlan(cb.dataset.plan);
+    const paso = p ? (p.pasos || []).find((x) => x.id === cb.dataset.id) : null;
+    if (paso) mutate(() => { paso.hecho = cb.checked; });
+  }
+});
+
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("[data-form]");
+  if (!f) return;
+  e.preventDefault();
+  const kind = f.dataset.form;
+  const fd = new FormData(f);
+  const texto = (name) => String(fd.get(name) || "").trim();
+
+  if (kind === "add-tarea") {
+    const dia = findDia(f.dataset.dia);
+    const tx = texto("texto");
+    if (!dia || !tx) return;
+    mutate(() => { dia.tareas.push({ id: uid("t"), texto: tx, tipo: "normal", hecho: false }); });
+  } else if (kind === "add-tarea-hoy") {
+    const dia = findDia(hoyISO());
+    const tx = texto("texto");
+    if (!dia || !tx) return;
+    mutate(() => { dia.tareas.push({ id: uid("t"), texto: tx, tipo: "normal", hecho: false }); });
+  } else if (kind === "captura") {
+    const tx = texto("texto");
+    if (!tx) return;
+    mutate(() => { if (!Array.isArray(S.inbox)) S.inbox = []; S.inbox.unshift({ id: uid("n"), texto: tx, fecha: hoyISO() }); });
+  } else if (kind === "add-paso") {
+    const p = findPlan(f.dataset.plan);
+    const tx = texto("texto");
+    if (!p || !tx) return;
+    mutate(() => { if (!Array.isArray(p.pasos)) p.pasos = []; p.pasos.push({ id: uid("sp"), texto: tx, hecho: false }); });
+  } else if (kind === "add-objetivo") {
+    const tx = texto("texto");
+    if (!tx) return;
+    mutate(() => { if (!Array.isArray(S.objetivos_semana)) S.objetivos_semana = []; S.objetivos_semana.push({ id: uid("os"), texto: tx, hecho: false }); });
+  } else if (kind === "add-nohacer") {
+    const tx = texto("texto");
+    if (!tx) return;
+    mutate(() => { if (!Array.isArray(S.no_hacer)) S.no_hacer = []; S.no_hacer.push(tx); });
+  } else if (kind === "add-bitacora") {
+    const tx = texto("texto");
+    if (!tx) return;
+    mutate(() => { if (!Array.isArray(S.bitacora)) S.bitacora = []; S.bitacora.push({ fecha: hoyISO(), hecho: tx, siguiente: "" }); });
+  }
+});
+
+/* ============ Arranque ============ */
+init();
+</script>
+</body>
+</html>
